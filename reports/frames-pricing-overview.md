@@ -48,24 +48,42 @@ Variants that only change returned values or test specification boundaries are u
 | --- | --- | --- |
 | Frame transaction base | **12,000** | Intrinsic execution gas; replaces the ordinary 21,000 base for this transaction type. |
 | Each frame | **475** | Intrinsic execution gas: 100 context overhead + 375 receipt overhead. |
-| Frame target access | **warm/cold account-access cost** | Inside the frame's execution budget, separately from the 475. |
+| Frame target access | **100 warm or 3,000 cold** | Inside the frame's execution budget, separately from the 475. |
 | Top-level value transfer to another address | **6,000 per applicable frame** | Intrinsic execution gas, using EIP-2780's `TX_VALUE_COST`. Applies when value is nonzero and the explicit target differs from the sender. Null targets resolve to the sender and are excluded. |
 | Ordinary frame-data zero byte | **4 per byte** | Intrinsic execution gas; inherited standard calldata pricing. |
 | Ordinary frame-data nonzero byte | **16 per byte** | Intrinsic execution gas; inherited standard calldata pricing. |
 | Proof witness byte | **16 per byte, regardless of contents** | Frames-specific uniform treatment of the witness. The 64-byte key/message header uses ordinary 4/16 pricing. |
 | Data floor | **64 per frame-data byte** | Inherited EIP-7976 rate; base, per-frame, and applicable value-transfer overheads are added to construct the floor. |
 
-The data floor is compared against execution charges, rather than added on top. Net state gas is added afterward.
-
-Target access costs **100 warm**, or **3,000 cold under EIP-8038**.
-
 Sources: [gas accounting](https://eips.ethereum.org/EIPS/eip-8141#gas-accounting), [per-frame cost](https://eips.ethereum.org/EIPS/eip-8141#per-frame-cost), [EIP-8038 parameters](https://eips.ethereum.org/EIPS/eip-8038#parameters), [EIP-7976](https://eips.ethereum.org/EIPS/eip-7976).
 
 ### Benchmarking
 
-Build families of otherwise equivalent blocks and vary one accounting dimension at a time: transaction count, frames per transaction, warm or cold targets, applicable value transfers, ordinary zero and nonzero frame-data bytes, proof-witness bytes, and total bytes subject to the data floor. Measure several block sizes on every client and fit the marginal processing cost of each dimension with `evm-gasfit`.
+The main goal is to isolate three costs: the fixed cost of a frame transaction, the cost of one additional frame, and the additional cost of one value-bearing frame. We can follow the [EIP-2780 methodology](https://misilva73.github.io/eip-2780-repricing/methodology.html): measure several block sizes, estimate the marginal runtime of each transaction shape, and use non-negative least squares (NNLS) to separate the work represented by each count.
 
-The comparisons must isolate the **12,000** transaction base, the **475** per-frame charge, warm and cold target access, and the **6,000** value-transfer charge. Data benchmarks should separately cover ordinary frame data, the 64-byte proof header, and proof witnesses, including transactions just below and just above the point where the data floor overtakes execution charges. This shows whether the intrinsic charges and floor scale with the client work they are intended to cover.
+The model is:
+
+```text
+block runtime = intercept
+              + base cost × transaction count
+              + frame cost × total frame count
+              + value cost × value-bearing frame count
+```
+
+Transaction count, frame count, and value-bearing-frame count must vary independently. Otherwise, NNLS cannot tell which cost caused the additional runtime.
+
+All benchmarks use the same basic transaction shape. The sender is an existing contract, and the transaction begins with one minimal `VERIFY` frame that executes `APPROVE(EXECUTION_AND_PAYMENT)`. This is followed by a variable number of minimal `SENDER` frames. The transaction carries no frame data. Each `SENDER` frame performs no work beyond entering its target and optionally transferring `value = 1`.
+
+Then, we vary the following parameters:
+
+| Parameter | Variants | Purpose |
+| --- | --- | --- |
+| Block size | Several transaction counts for every transaction shape | Estimates the marginal runtime of that shape while separating fixed block overhead. |
+| Frame count | `1`, `16`, `32`, `48`, and `64` total frames | Separates fixed per-transaction work from work repeated for every frame. These correspond to one `VERIFY` frame and `0`, `15`, `31`, `47`, or `63` `SENDER` frames. |
+| Sender reuse flag | One existing contract sender reused across the block vs. a distinct existing contract sender for every transaction | Captures client caching and repeated versus distinct sender-account updates. Contract senders keep proof verification and proof data out of these measurements. |
+| Value-bearing flag | All `SENDER` frames use `value = 0` vs. `value = 1` | Measure added cost of value transfer. |
+| Recipient type | Cases from `test_ether_transfers_onchain_receivers`: `diff_to_self`, `diff_to_existent` (EOAs), `diff_to_nonexistent`, `diff_to_contract_diff_max`, `diff_to_contract_minimal`, and `diff_to_delegated_contract_diff` | Uses the EIP-2780 receiver cases that cover self-transfer, account creation, codeless entry, minimal code execution, delegation resolution, and worst-case code loading. |
+| Recipient reuse flag | One existing recipient reused across the block vs. a distinct existing contract sender for every transaction | Covers repeated balance updates and warm accesses versus updates to many accounts and cold accesses. |
 
 ## 3. Protocol-verifier prices
 
