@@ -25,20 +25,22 @@ Sources: [introspection opcodes](https://eips.ethereum.org/EIPS/eip-8141#introsp
 
 ### Benchmarking
 
-Use blocks of several sizes to isolate the marginal cost of each opcode or variant, then fit the client measurements with `evm-gasfit`, following the EIP-8038 methodology.
+For pricing, we can use the same methodology as EIP-8038. We generate blocks of several sizes to isolate the marginal cost of each opcode or variant, then fit the runtime measurements with `evm-gasfit` to isolate the cost of a single opcode.
 
-[execution-specs PR #4056](https://github.com/ethereum/execution-specs/pull/4056) already provides the block-filling and opcode-loop infrastructure. It should be updated for the current proof-frame design and extended as follows:
+The [execution-specs PR #4056](https://github.com/ethereum/execution-specs/pull/4056) already provides the block-filling and opcode-loop infrastructure. It should be updated for the latest proof-frame design (i.e., replace the signature-list model with proof frames) and extended to cover all the new opcodes and their variants.
 
-| Opcode | Benchmarks needed | Coverage in PR #4056 |
-| --- | --- | --- |
-| `TXPARAM` | Benchmark every current selector separately. Test `SIG_HASH` with both a small transaction and one containing 128 KiB of ordinary frame data. Test `STATE_GAS_LEFT` before and after state gas is consumed. | **Mostly covered.** The PR benchmarks the selectors and repeated signing-hash reads. Remove the obsolete signature-count case and replace its old large-signature payload with ordinary frame data. |
-| `FRAMEPARAM` | Benchmark every selector against both early and late completed frames. Receipt-result selectors should cover successful, reverted, and skipped frames. Include reads of proof-frame metadata. | **Mostly covered.** The PR benchmarks all earlier selectors and sweeps across completed frames. It needs updating for proof frames and the additional result variants. |
-| `FRAMEDATALOAD` | Benchmark in-bounds, partially out-of-bounds, fully out-of-bounds, and empty-data reads. Repeat the cases with both small and large frame data. | **Partially covered.** The PR has in-bounds and fully out-of-bounds cases. Add partial, empty, and large-data variants. |
-| `FRAMEDATACOPY` | Benchmark lengths `0`, `1`, `31`, `32`, `33`, and larger copies. For each length, test in-bounds, partially out-of-bounds, and fully out-of-bounds sources. Run paired cases with and without memory expansion. | **Partially covered.** The PR has only lengths 0 and 32. Extend the existing parameterized benchmark rather than creating a new one. |
-| `HASCLAIM` | Benchmark hits and misses with 0, 1, 32, and the maximum number of claims. For hits, query claims inserted early and late; also include duplicate claims. | **Missing.** The PR predates `HASCLAIM`. Reuse its existing introspection-opcode loop and the claim setups from the current [`HASCLAIM` tests](https://github.com/ethereum/execution-specs/blob/forks/bogota/tests/bogota/eip8141_frame_transactions/test_hasclaim.py). |
-| `APPROVE` | Benchmark combined execution-and-payment approval, split approvals, sponsored payment, different return-data sizes, and existing versus nonexistent senders. Keep the 183,600 account-creation state charge separate from the execution-cost fit. | **Partially covered.** The PR contains minimal and sponsored frame-transaction shapes, but does not isolate the approval variants. Extend those transaction benchmarks using the current [`APPROVE` test cases](https://github.com/ethereum/execution-specs/blob/forks/bogota/tests/bogota/eip8141_frame_transactions/test_approval_edges.py). |
+Here is a summary of what is missing:
 
-The PR still uses the removed signature-list model, so it must first be updated to use proof frames. Its existing block-filling, opcode-loop, and repeated-frame-transaction helpers can then be retained.
+| Opcode | Missing benchmarks |
+| --- | --- |
+| `TXPARAM` | Update the existing `SIG_HASH` case to use a large ordinary frame-data payload instead of the removed signature-list payload. No additional selector benchmarks are needed. |
+| `FRAMEPARAM` | No additional runtime variants are needed. The existing selector and frame-index sweep only needs to be updated to the proof-frame transaction format. |
+| `FRAMEDATALOAD` | Use frame-data sizes `0`, `31`, and `32` bytes, matching the partial-word `CALLDATALOAD` benchmark. The PR already covers the complete and fully out-of-bounds runtime paths, so the meaningful addition is the 31-byte partially available, zero-padded read. |
+| `FRAMEDATACOPY` | Extend the existing copy-size matrix from `0` and `32` bytes to `0`, `32`, `256`, and `1024` bytes, matching the other copy-opcode benchmarks. |
+| `HASCLAIM` | Add a new benchmark using a maximum-size claim set and three variants: a hit on the first claim, a hit on the last claim, and a miss for a nonexistent claim. |
+| `APPROVE` | Cover five variants: `EXECUTION_AND_PAYMENT` with an existing and a nonexistent sender; `EXECUTION` with an existing sender; and `PAYMENT` with an existing and a nonexistent sender. The PR already contains existing-sender combined and split approval shapes, which should be adapted into comparable benchmarks. The two nonexistent-sender payment variants are missing. |
+
+Variants that only change returned values or test specification boundaries are unlikely to affect runtime and do not need separate repricing benchmarks. This includes different `TXPARAM` values, different `FRAMEPARAM` statuses, empty versus fully out-of-bounds loads, copy lengths around every word boundary, and multiple `APPROVE` return-data sizes.
 
 ## 2. Transaction and frame charges
 
