@@ -78,12 +78,39 @@ Then, we vary the following parameters:
 
 | Parameter | Variants | Purpose |
 | --- | --- | --- |
-| Block size | Several transaction counts for every transaction shape | Estimates the marginal runtime of that shape while separating fixed block overhead. |
-| Frame count | `1`, `16`, `32`, `48`, and `64` total frames | Separates fixed per-transaction work from work repeated for every frame. These correspond to one `VERIFY` frame and `0`, `15`, `31`, `47`, or `63` `SENDER` frames. |
+| Block size | 5 transaction counts for every transaction shape | Estimates the marginal runtime of that shape while separating fixed block overhead. |
+| Frame count | `1`, `2`, `32`, and `64` total frames | Separates fixed per-transaction work from work repeated for every frame. These correspond to one `VERIFY` frame and `0`, `1`, `31`, or `63` `SENDER` frames. |
 | Sender reuse flag | One existing contract sender reused across the block vs. a distinct existing contract sender for every transaction | Captures client caching and repeated versus distinct sender-account updates. Contract senders keep proof verification and proof data out of these measurements. |
 | Value-bearing flag | All `SENDER` frames use `value = 0` vs. `value = 1` | Measure added cost of value transfer. |
 | Recipient type | Cases from `test_ether_transfers_onchain_receivers`: `diff_to_self`, `diff_to_existent` (EOAs), `diff_to_nonexistent`, `diff_to_contract_diff_max`, `diff_to_contract_minimal`, and `diff_to_delegated_contract_diff` | Uses the EIP-2780 receiver cases that cover self-transfer, account creation, codeless entry, minimal code execution, delegation resolution, and worst-case code loading. |
-| Recipient reuse flag | One existing recipient reused across the block vs. a distinct existing contract sender for every transaction | Covers repeated balance updates and warm accesses versus updates to many accounts and cold accesses. |
+| Recipient reuse flag | One existing recipient reused across the block vs. a distinct existing recipient for every transaction | Covers repeated balance updates and warm accesses versus updates to many accounts and cold accesses. |
+
+Running every combination of these parameters would require about 144 transaction shapes before varying block size. To speed up benchmarking, we fit the model separately for each recipient condition and use the following subset:
+
+| Group | Value flag | Frame counts | Sender reuse flag | Recipient type + reuse flag | Shapes |
+| --- | --- | --- | --- | --- | ---: |
+| Shared anchor | `0` | `1` | Reused vs. distinct | None (no `SENDER` frames) | 2 |
+| Base and frame cost | `0` | `2`, `32`, `64` | Distinct | Each of the 10 conditions | 30 |
+| Value cost | `1` | `64` | Distinct | Each of the 10 conditions | 10 |
+| **Total** | | | | | **42** |
+
+The 10 recipient conditions cross recipient type with the recipient reuse flag are:
+
+- `diff_to_existent`, `diff_to_contract_diff_max`, `diff_to_contract_minimal`, and `diff_to_delegated_contract_diff` run with a reused and a distinct recipient, giving 8 conditions.
+- `diff_to_nonexistent` runs with distinct recipients only, because the first value transfer creates the account and a reused recipient would no longer be nonexistent.
+- `diff_to_self` targets the sender, so its reuse follows the sender reuse flag.
+
+With 5 block sizes per shape, this is 210 blocks per client.
+
+A one-frame transaction contains only the `VERIFY` frame and never touches a recipient, so its runtime is the same for every recipient condition. It is measured once and included in every per-recipient fit. Each fit therefore uses five transaction shapes to estimate three per-transaction costs, which leaves two degrees of freedom to check that frame cost is linear in frame count. The two-frame shape contains a single `SENDER` frame, so it isolates the first, cold access to the recipient; in the 32- and 64-frame shapes, every frame after the first reaches an already warm recipient. The value-bearing shape uses 64 frames to match a `value = 0` shape and to maximize the signal, with 63 value-bearing frames per transaction.
+
+The fitted results should be read as follows:
+
+- The base cost should be approximately the same across all recipient fits, because the recipient only affects `SENDER` frames. A base cost that varies by recipient indicates that recipient-dependent work is being attributed to the base cost.
+- The two anchor shapes measure the effect of sender reuse on the base cost. The per-recipient shapes use distinct senders on the assumption that this is the worse case. If the anchors show that reuse is more expensive, the per-recipient shapes should use a reused sender instead.
+- `diff_to_self` is excluded from the 6,000 value charge, so its fitted value cost should be close to zero.
+
+If the residuals suggest nonlinearity, two optional additions can be made: a `value = 1` shape with 32 frames for each recipient (10 more shapes) to test linearity of the value cost, and a reused-sender shape with 64 frames for one recipient (1 to 2 more shapes) to test whether sender reuse also affects the frame cost.
 
 ## 3. Protocol-verifier prices
 
