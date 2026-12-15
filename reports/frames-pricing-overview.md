@@ -1,10 +1,10 @@
 # Frames: pricing changes and gas accounting overview
 
 **Specification:** EIP-8141 — Frame Transaction
-**Overview date:** 7 December 2026
+**Overview date:** 15 December 2026
 **Scope:** Pricing introduced by Frames, including the `PROOF` frame changes from PR #12714, separated from costs inherited from other EIPs. All values are draft specification values, not a statement of mainnet activation.
 
-[PR #12714](https://github.com/ethereum/EIPs/pull/12714) merged on 5 December 2026. The current [EIP-8141 draft](https://eips.ethereum.org/EIPS/eip-8141) includes proof frames and replaces the earlier separate signature list.
+[PR #12714](https://github.com/ethereum/EIPs/pull/12714) merged on 5 December 2026. This overview uses the [11 December EIP-8141 revision](https://github.com/ethereum/EIPs/blob/2a8d5a4662/EIPS/eip-8141.md) and compares its pricing with [execution-specs PR #4056](https://github.com/ethereum/execution-specs/pull/4056) at commit `af8f23f`.
 
 ## 1. New opcode prices
 
@@ -27,17 +27,15 @@ Sources: [introspection opcodes](https://eips.ethereum.org/EIPS/eip-8141#introsp
 
 For pricing, we can use the same methodology as EIP-8038. We generate blocks of several sizes to isolate the marginal cost of each opcode or variant, then fit the runtime measurements with `evm-gasfit` to isolate the cost of a single opcode.
 
-The [execution-specs PR #4056](https://github.com/ethereum/execution-specs/pull/4056) already provides the block-filling and opcode-loop infrastructure. It should be updated for the latest proof-frame design (i.e., replace the signature-list model with proof frames) and extended to cover all the new opcodes and their variants.
+The PR now uses proof frames and already provides the block filler, opcode loops, and selector sweeps. The remaining work concerns input sizes, claim position, and approval paths. [Opcode fixtures](https://github.com/LouisTsai-Csie/execution-specs/blob/af8f23faa72e2ffc52e7649cbb256dc9419e21ae/tests/benchmark/compute/instruction/test_frame_introspection.py) · [Signing-hash fixture](https://github.com/LouisTsai-Csie/execution-specs/blob/af8f23faa72e2ffc52e7649cbb256dc9419e21ae/tests/benchmark/compute/scenario/test_frame_worst_cases.py)
 
-Here is a summary of what is missing:
-
-| Opcode | Missing benchmarks |
+| Opcode | PR coverage and remaining benchmarks |
 | --- | --- |
-| `TXPARAM` | Update the existing `SIG_HASH` case to use a large ordinary frame-data payload instead of the removed signature-list payload. No additional selector benchmarks are needed. |
-| `FRAMEPARAM` | No additional runtime variants are needed. The existing selector and frame-index sweep only needs to be updated to the proof-frame transaction format. |
+| `TXPARAM` | The selector sweep includes `SIG_HASH`. The separate `test_signature_hash_reads` already compares empty and 128 KiB ordinary frame data. Both cases can run as written. |
+| `FRAMEPARAM` | Reuse the existing selector and frame-index sweep. |
 | `FRAMEDATALOAD` | Use frame-data sizes `0`, `31`, and `32` bytes, matching the partial-word `CALLDATALOAD` benchmark. The PR already covers the complete and fully out-of-bounds runtime paths, so the meaningful addition is the 31-byte partially available, zero-padded read. |
 | `FRAMEDATACOPY` | Extend the existing copy-size matrix from `0` and `32` bytes to `0`, `32`, `256`, and `1024` bytes, matching the other copy-opcode benchmarks. |
-| `HASCLAIM` | Add a new benchmark using a maximum-size claim set and three variants: a hit on the first claim, a hit on the last claim, and a miss for a nonexistent claim. |
+| `HASCLAIM` | Keep the existing miss in a 64-frame transaction. Give the contract proof frames distinct claims and add first-hit and last-hit variants on the same fixture. The existing repeated claim would make those positions indistinguishable. |
 | `APPROVE` | Cover five variants: `EXECUTION_AND_PAYMENT` with an existing and a nonexistent sender; `EXECUTION` with an existing sender; and `PAYMENT` with an existing and a nonexistent sender. The PR already contains existing-sender combined and split approval shapes, which should be adapted into comparable benchmarks. The two nonexistent-sender payment variants are missing. |
 
 Variants that only change returned values or test specification boundaries are unlikely to affect runtime and do not need separate repricing benchmarks. This includes different `TXPARAM` values, different `FRAMEPARAM` statuses, empty versus fully out-of-bounds loads, copy lengths around every word boundary, and multiple `APPROVE` return-data sizes.
@@ -53,13 +51,15 @@ Variants that only change returned values or test specification boundaries are u
 | Ordinary frame-data zero byte | **4 per byte** | Intrinsic execution gas; inherited standard calldata pricing. |
 | Ordinary frame-data nonzero byte | **16 per byte** | Intrinsic execution gas; inherited standard calldata pricing. |
 | Proof witness byte | **16 per byte, regardless of contents** | Frames-specific uniform treatment of the witness. The 64-byte key/message header uses ordinary 4/16 pricing. |
-| Data floor | **64 per frame-data byte** | Inherited EIP-7976 rate; base, per-frame, and applicable value-transfer overheads are added to construct the floor. |
+| Data floor | **12,000 + 64 × sum of RLP-encoded frame lengths** | Includes frame fields and their encoding overhead. The 475 per-frame and 6,000 value-transfer charges apply only to standard intrinsic gas. |
 
 Sources: [gas accounting](https://eips.ethereum.org/EIPS/eip-8141#gas-accounting), [per-frame cost](https://eips.ethereum.org/EIPS/eip-8141#per-frame-cost), [EIP-8038 parameters](https://eips.ethereum.org/EIPS/eip-8038#parameters), [EIP-7976](https://eips.ethereum.org/EIPS/eip-7976).
 
 ### Benchmarking
 
 The main goal is to isolate three costs: the fixed cost of a frame transaction, the cost of one additional frame, and the additional cost of one value-bearing frame. We can follow the [EIP-2780 methodology](https://misilva73.github.io/eip-2780-repricing/methodology.html): measure several block sizes, estimate the marginal runtime of each transaction shape, and use non-negative least squares (NNLS) to separate the work represented by each count.
+
+The PR already implements the reused-sender, one-frame anchor in `test_gas_cost_transaction_intrinsic`. Its `test_frame_count` sweeps 2, 8, 32, and 64 frames. Its value-transfer fixtures cover existing and new recipients, and it has separate warm, cold, and delegated entry cases. To build the matrix below, add the distinct-sender anchor and pair zero-value and value-bearing shapes with the same recipient sequence. In the PR, distinct targets can change on every frame. Here an existing recipient stays fixed within a transaction and can change between transactions. [Transaction fixtures](https://github.com/LouisTsai-Csie/execution-specs/blob/af8f23faa72e2ffc52e7649cbb256dc9419e21ae/tests/benchmark/compute/scenario/test_frame_transaction.py)
 
 The model is:
 
@@ -83,7 +83,7 @@ Then, we vary the following parameters:
 | Sender reuse flag | One existing contract sender reused across the block vs. a distinct existing contract sender for every transaction | Captures client caching and repeated versus distinct sender-account updates. Contract senders keep proof verification and proof data out of these measurements. |
 | Value-bearing flag | All `SENDER` frames use `value = 0` vs. `value = 1` | Measure added cost of value transfer. |
 | Recipient type | Cases from `test_ether_transfers_onchain_receivers`: `diff_to_self`, `diff_to_existent` (EOAs), `diff_to_nonexistent`, `diff_to_contract_diff_max`, `diff_to_contract_minimal`, and `diff_to_delegated_contract_diff` | Uses the EIP-2780 receiver cases that cover self-transfer, account creation, codeless entry, minimal code execution, delegation resolution, and worst-case code loading. |
-| Recipient reuse flag | One existing recipient reused across the block vs. a distinct existing recipient for every transaction | Covers repeated balance updates and warm accesses versus updates to many accounts and cold accesses. |
+| Recipient reuse flag | One existing recipient reused across the block vs. a distinct existing recipient for every transaction | Measures cross-transaction account reuse. Protocol warmth resets for each transaction. |
 
 Running every combination of these parameters would require about 144 transaction shapes before varying block size. To speed up benchmarking, we fit the model separately for each recipient condition and use the following subset:
 
@@ -94,7 +94,7 @@ Running every combination of these parameters would require about 144 transactio
 | Value cost | `1` | `64` | Distinct | Each of the 10 conditions | 10 |
 | **Total** | | | | | **42** |
 
-The 10 recipient conditions cross recipient type with the recipient reuse flag are:
+Recipient type and reuse give 10 conditions:
 
 - `diff_to_existent`, `diff_to_contract_diff_max`, `diff_to_contract_minimal`, and `diff_to_delegated_contract_diff` run with a reused and a distinct recipient, giving 8 conditions.
 - `diff_to_nonexistent` runs with distinct recipients only, because the first value transfer creates the account and a reused recipient would no longer be nonexistent.
@@ -102,7 +102,7 @@ The 10 recipient conditions cross recipient type with the recipient reuse flag a
 
 With 5 block sizes per shape, this is 210 blocks per client.
 
-A one-frame transaction contains only the `VERIFY` frame and never touches a recipient, so its runtime is the same for every recipient condition. It is measured once and included in every per-recipient fit. Each fit therefore uses five transaction shapes to estimate three per-transaction costs, which leaves two degrees of freedom to check that frame cost is linear in frame count. The two-frame shape contains a single `SENDER` frame, so it isolates the first, cold access to the recipient; in the 32- and 64-frame shapes, every frame after the first reaches an already warm recipient. The value-bearing shape uses 64 frames to match a `value = 0` shape and to maximize the signal, with 63 value-bearing frames per transaction.
+A one-frame transaction contains only the `VERIFY` frame and never touches a recipient, so its runtime is the same for every recipient condition. It is measured once and included in every per-recipient fit. Each fit therefore uses five transaction shapes to estimate three per-transaction costs, which leaves two degrees of freedom to check that frame cost is linear in frame count. For a distinct existing recipient that starts cold, the two-frame shape measures its first entry. Later entries to that recipient are warm. The sender is already warm in the self-transfer case. For the account-creation condition, use a fresh address on every transfer and match that sequence in the zero-value control. The value-bearing shape uses 64 frames to match a `value = 0` shape and to maximize the signal, with 63 value-bearing frames per transaction.
 
 The fitted results should be read as follows:
 
@@ -114,53 +114,66 @@ If the residuals suggest nonlinearity, two optional additions can be made: a `va
 
 ## 3. Protocol-verifier prices
 
-These are native verification costs inside a `PROOF` frame. They exclude entry access, the 475 per-frame overhead, and input-data pricing.
+A protocol verifier runs natively when a `PROOF` frame targets its reserved address. The current EIP defines secp256k1 and leanSPHINCS.
 
-| Verifier | Native verification gas | Proof size | Minimum execution limit including warm entry access |
-| --- | --- | --- | --- |
-| secp256k1 | **3,000** | 65 bytes | **3,100** |
-| P-256 | **6,900** | 128 bytes | **7,000** |
-| leanSPHINCS | **13,200** | 7,740 bytes | **13,300** |
+| Verifier | Native verification gas | Proof bytes after the 64-byte claim | Minimum frame execution limit |
+| --- | ---: | --- | ---: |
+| secp256k1 | **3,000** | 65 (recovery ID, `r`, `s`) | **3,100** |
+| leanSPHINCS | **21,200** | 5,682 (36-byte public key and 5,646-byte signature) | **21,300** |
 
-Protocol verifiers begin warm in proof frames. A contract verifier begins cold and otherwise incurs the normal costs of its permitted EVM execution.
-
-**Every proof frame is charged its full declared execution limit, even if verification consumes less.** This applies to contract verifiers as well. The verification costs above are therefore minimum work requirements, not a promise to refund an oversized proof budget.
-
-Sources: [protocol verifiers](https://eips.ethereum.org/EIPS/eip-8141#protocol-verifiers), [settlement](https://eips.ethereum.org/EIPS/eip-8141#transaction-settlement), [earlier signature-list draft](https://github.com/ethereum/EIPs/blob/d27448e08f60513856bbe228ea7ce04f156209dc/EIPS/eip-8141.md).
-
-### Minimal leanSPHINCS transaction
-
-Assume an existing PQ smart account sends a minimal self-paid transaction with three frames:
-
-1. `PROOF`: verifies one leanSPHINCS signature.
-2. `VERIFY`: checks the claim and approves execution and payment.
-3. `SENDER`: performs one user operation with no calldata or value transfer.
-
-The proof frame contains a 32-byte public key, a 32-byte zero message selecting the canonical transaction hash, and the 7,740-byte signature. It therefore contributes **7,804 bytes** to the calldata floor.
-
-| Floor component | Gas |
-| --- | ---: |
-| Frame-transaction base | 12,000 |
-| Three frame charges | 3 × 475 = 1,425 |
-| Proof-frame data | 7,804 × 64 = 499,456 |
-| **Final floor** | **512,881** |
-
-The proof's minimum execution limit is **13,300 gas**: 13,200 for leanSPHINCS verification plus 100 for warm verifier access. This is not added to 512,881. The transaction pays the greater of its calldata floor and its intrinsic-plus-execution charge.
-
-Even with every public-key byte priced as nonzero, the standard intrinsic charge is at most **137,905 gas**, leaving **374,976 gas** of execution below the floor. A minimal `VERIFY` and `SENDER` therefore do not raise the total.
-
-Under these assumptions, with no storage creation or blobs, the final charge is:
-
-```text
-512,881 gas
-fee = 512,881 × effective gas price
-```
+The minimum adds 100 gas for warm verifier entry. Each proof frame pays its full declared execution limit. The transaction also pays standard intrinsic costs for the frame and its data and is subject to the calldata floor. [Protocol verifiers](https://github.com/ethereum/EIPs/blob/2a8d5a4662/EIPS/eip-8141.md#protocol-verifiers) · [Transaction settlement](https://github.com/ethereum/EIPs/blob/2a8d5a4662/EIPS/eip-8141.md#transaction-settlement)
 
 ### Benchmarking
 
-For each protocol verifier, create EEST blocks containing one verifier path and measure them at several block sizes on every client. Fit the marginal verification time with `evm-gasfit` after controlling for the 475 per-frame charge, verifier-entry access, transaction decoding, and proof-data pricing.
+The goal is one number per client and verifier: the runtime of one native verification, to compare with 3,000 gas for secp256k1 and 21,200 gas for leanSPHINCS. Each measurement compares two blocks that differ only in who checks the proofs. In the **native** block, every `PROOF` frame targets the protocol verifier, so the client runs the cryptography. In the **control** block, the same frames target a contract whose code is `STOP`, which accepts without checking. The extra runtime of the native block, divided by the number of proofs it contains, is the verification cost.
 
-Each verifier needs valid proofs, malformed inputs rejected during parsing, and invalid proofs that fail as late as possible. Run secp256k1 and P-256 with changing keys and messages to defeat accidental result caching. For leanSPHINCS, vary keys, messages, and signatures while keeping the required proof size fixed. Compare the fitted costs with **3,000**, **6,900**, and **13,200**, rather than inferring verifier prices from the calldata floor, which dominates large proofs. Contract-verifier execution should be benchmarked separately because it uses ordinary EVM gas rather than a native-verifier price.
+Both arms use the transaction shape already in PR #4056:
+
+```text
+sender  = pre.deploy_contract(code=APPROVE_ALL)        # existing contract sender, no sender signature
+frames  = N × PROOF                                     # proof frames first
+        + Frame.verify(code=APPROVE_ALL)                # approves execution and payment
+        + Frame.sender(target=<STOP contract>)          # minimal execution
+```
+
+`N` takes the values 1, 16 and the largest count that fits the 16,777,216 transaction cap. The PR's `fits_the_cap` loop already finds that count. It gives 62 for secp256k1 and about 45 for leanSPHINCS, whose cap is set by the calldata floor. Block size comes from the usual benchmark gas values. Run five of them, so each shape yields five transaction counts.
+
+#### What to change in PR #4056
+
+| # | Where | Current state at `af8f23f` | Required change |
+| --- | --- | --- | --- |
+| 1 | leanSPHINCS spec verifier (`src/ethereum/forks/bogota/vm/protocol_verifiers/leansphincs.py`), `ethereum.crypto.lean_sphincs`, `LeanSphincsKey` in `execution_testing`, and test vectors | Older 13,200-gas design: input is `key(32) ‖ msg(32) ‖ signature(7,740)`, with the raw public key in the claim. | Move to the current EIP layout: the claim key is the public-key hash, and the proof is `public key(36) ‖ signature(5,646)` = 5,682 bytes. The verifier checks the key against the hash, then verifies. Set the proof frame's execution limit to 21,300. Update all four places together, or the native arm fails validation. |
+| 2 | `test_signature_batch_size` in `test_frame_worst_cases.py` (native arm) | `@with_all_protocol_verifiers` also runs P-256, which the current EIP no longer defines. The `proofs` list is built once and signs the fixed `DIGEST`, so every transaction in the block carries identical proofs. | Parametrize over secp256k1 and leanSPHINCS only. Add `inputs ∈ {fresh, repeated}`. `repeated` keeps today's behaviour as a cache check. `fresh` gives every proof in the block its own key and message, for example `msg = keccak256(tx_index ‖ proof_index)`. That means generating the block's transactions explicitly instead of letting the filler copy one transaction. Pre-generate all signatures outside the timed block. |
+| 3 | `test_signature_entries` in `test_frame_transaction.py` (control arm) | One shape: 62 proof frames with P-256-sized `0xff` proofs. | Parametrize it by `verifier` and `batch_size` like test 2, using the same `N` for each pair. Build each control frame from its native counterpart: copy `key`, `msg` and the **valid proof bytes**, and change only `target` to the `STOP` contract. Set each control frame's execution limit equal to the native one (3,100 or 21,300). Cold entry to the contract (3,000) fits within both. The control needs only the `fresh` inputs, since it does no cryptography. |
+| 4 | New test, low priority | None. | Rejection paths for each verifier: (a) proof of the wrong length, which is rejected before any cryptography; (b) a well-formed signature over a different message, which runs full verification and then fails. A failed proof invalidates the transaction, so these cannot go in a valid block. Write them as invalid-transaction fixtures and time them separately. |
+
+Before handing the fixtures over, check that each native–control pair has the same transaction count per block, the same total gas per transaction and the same encoded transaction length, apart from the target address. In the `fresh` variant, check that no `(key, msg)` pair repeats within a block. If any of these differ, the runtime difference no longer isolates verification.
+
+This gives 2 verifiers × 3 batch sizes × 3 arms (native fresh, native repeated, control) = **18 shapes**, or **90 blocks per client** at five block sizes.
+
+Sources: [native batch fixture](https://github.com/LouisTsai-Csie/execution-specs/blob/af8f23faa72e2ffc52e7649cbb256dc9419e21ae/tests/benchmark/compute/scenario/test_frame_worst_cases.py), [accepting-contract control](https://github.com/LouisTsai-Csie/execution-specs/blob/af8f23faa72e2ffc52e7649cbb256dc9419e21ae/tests/benchmark/compute/scenario/test_frame_transaction.py), [PR leanSPHINCS verifier](https://github.com/LouisTsai-Csie/execution-specs/blob/af8f23faa72e2ffc52e7649cbb256dc9419e21ae/src/ethereum/forks/bogota/vm/protocol_verifiers/leansphincs.py), [proof frames](https://github.com/ethereum/EIPs/blob/2a8d5a4662/EIPS/eip-8141.md#proof-frames).
+
+#### How the results are analysed
+
+This step happens after the fixtures are run on clients and needs no further EEST work.
+
+1. For each verifier, batch size and arm, fit block runtime against transaction count with an intercept. The per-proof cost is `(native slope − control slope) / N`, in microseconds per proof, with uncertainty across repeated runs.
+2. The estimate should not depend on `N`. If it drifts across 1, 16 and the maximum, per-transaction work is leaking into the difference.
+3. The control enters a cold contract and loads its code, while the protocol verifier enters warm. To size that bias, also time the client's verifier routine directly and compare the two estimates. The 3,000 and 100 gas entry tariffs are accounting values and cannot be subtracted from a runtime.
+4. `repeated` versus `fresh` shows whether a client caches verification results. Only `fresh` is used for pricing.
+5. Convert microseconds to gas with the same target gas per second as the other repricing benchmarks, and report the ratio of fitted to draft price for each client.
+
+### Minimal leanSPHINCS transaction
+
+For a worked example, take an existing self-paying smart account with three zero-value frames and zero state limits. The `PROOF` targets the protocol verifier and declares 21,300 execution gas. The `VERIFY` targets the sender implicitly, checks the claim and approves both scopes with a 10,000 limit. The `SENDER` targets an explicit existing address with a 5,000 limit. Both trailing frames have empty data.
+
+| Floor component | Calculation |
+| --- | ---: |
+| Proof-frame data | 32-byte key hash + 32-byte zero message + 5,682-byte proof = 5,746 bytes |
+| Encoded frame lengths, including fields and RLP prefixes | 5,781 + 11 + 31 = 5,823 bytes |
+| **Execution gas floor** | **12,000 + 64 × 5,823 = 384,672 gas** |
+
+Even if every key-hash byte is nonzero, standard intrinsic gas is at most 104,977. Adding all three execution limits gives at most 141,277 gas, so the floor determines the charge. With zero state gas and no blobs, the fee is **384,672 × effective gas price**. This illustrates why the receipt alone cannot establish the native verification price. [Gas accounting](https://github.com/ethereum/EIPs/blob/2a8d5a4662/EIPS/eip-8141.md#gas-accounting)
 
 ## 4. Resource limits, distinct from prices
 
