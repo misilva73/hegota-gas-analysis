@@ -1,0 +1,293 @@
+{
+  "generated_utc": "2026-12-18T15:42:00Z",
+  "script": "scripts/s3a_static.py",
+  "coverage": {
+    "chunks": [
+      "25168786_25173785",
+      "25173786_25178785",
+      "25178786_25183785",
+      "25183786_25188785",
+      "25188786_25193785",
+      "25193786_25198785",
+      "25198786_25203785",
+      "25203786_25208785",
+      "25208786_25213785",
+      "25213786_25218785",
+      "25218786_25223785",
+      "25223786_25228785",
+      "25228786_25233785",
+      "25233786_25238785",
+      "25238786_25243785",
+      "25243786_25248785",
+      "25248786_25253785",
+      "25253786_25258785",
+      "25258786_25263785",
+      "25263786_25268785",
+      "25268786_25273785",
+      "25273786_25278785",
+      "25278786_25283785",
+      "25283786_25288785",
+      "25288786_25293785",
+      "25293786_25298785",
+      "25298786_25303785",
+      "25303786_25308785",
+      "25308786_25313785",
+      "25313786_25318785",
+      "25318786_25319985"
+    ],
+    "n_chunks": 31,
+    "n_chunks_full": 31,
+    "n_tx": 44013261,
+    "n_tx_full": 44013261,
+    "n_blocks": 151144,
+    "n_blocks_full": 151144,
+    "block_range": [
+      25168786,
+      25319985
+    ],
+    "complete": true
+  },
+  "n_empty_block_numbers_in_chunks": 56,
+  "frame_params": {
+    "verify_gas": 5000,
+    "proof_bytes": 5682,
+    "floor_rule": "P1",
+    "p3_floor_per_byte": 32,
+    "proof_limit": 21300
+  },
+  "gas_limit": 200000000,
+  "target": 100000000,
+  "block_size_cap": {
+    "constant": "MAX_RLP_BLOCK_SIZE",
+    "value": 8388608,
+    "source": "EIP-7934 (Final), ethereum/EIPs master eip-7934.md: MAX_RLP_BLOCK_SIZE = MAX_BLOCK_SIZE - SAFETY_MARGIN = 10,485,760 - 2,097,152",
+    "compared": "sum of the block's encoded transaction sizes (bytes), and the same plus an allowance of 2048 bytes per block and 4 bytes per transaction for the header, withdrawals, ommers, list prefixes and typed-transaction wrappers; the EIP-7928 block access list is not part of the RLP block"
+  },
+  "class_total_check": {
+    "K1": {
+      "n_blocks_in_blocks_table": 151144,
+      "n_blocks_tx": 151144,
+      "blocks_match_n_blocks": true,
+      "E": {
+        "blocks_sum": 5440027227711,
+        "tx_sum": 5440027227711,
+        "classes_sum_x_NB": 5440027227711.0,
+        "blocks_eq_tx_exact": true,
+        "classes_rel_err": 0.0
+      },
+      "S": {
+        "blocks_sum": 3830377616460,
+        "tx_sum": 3830377616460,
+        "classes_sum_x_NB": 3830377616460.0,
+        "blocks_eq_tx_exact": true,
+        "classes_rel_err": 0.0
+      },
+      "E_pq": {
+        "blocks_sum": 19659637258894,
+        "tx_sum": 19659637258894,
+        "classes_sum_x_NB": 19659637258894.0,
+        "blocks_eq_tx_exact": true,
+        "classes_rel_err": 0.0
+      },
+      "S_pq": {
+        "blocks_sum": 3830377616460,
+        "tx_sum": 3830377616460,
+        "classes_sum_x_NB": 3830377616460.0,
+        "blocks_eq_tx_exact": true,
+        "classes_rel_err": 0.0
+      },
+      "pass": true
+    },
+    "K3": {
+      "n_blocks_in_blocks_table": 151144,
+      "n_blocks_tx": 151144,
+      "blocks_match_n_blocks": true,
+      "E": {
+        "blocks_sum": 5440027227711,
+        "tx_sum": 5440027227711,
+        "classes_sum_x_NB": 5440027227711.0,
+        "blocks_eq_tx_exact": true,
+        "classes_rel_err": 0.0
+      },
+      "S": {
+        "blocks_sum": 3830377616460,
+        "tx_sum": 3830377616460,
+        "classes_sum_x_NB": 3830377616460.0,
+        "blocks_eq_tx_exact": true,
+        "classes_rel_err": 0.0
+      },
+      "E_pq": {
+        "blocks_sum": 19659637258894,
+        "tx_sum": 19659637258894,
+        "classes_sum_x_NB": 19659637258894.0,
+        "blocks_eq_tx_exact": true,
+        "classes_rel_err": 0.0
+      },
+      "S_pq": {
+        "blocks_sum": 3830377616460,
+        "tx_sum": 3830377616460,
+        "classes_sum_x_NB": 3830377616460.0,
+        "blocks_eq_tx_exact": true,
+        "classes_rel_err": 0.0
+      },
+      "pass": true
+    }
+  },
+  "anchor_check": {
+    "exec_gas_total": 5440027227711,
+    "state_gas_total": 3830377616460,
+    "n_tx": 44013261,
+    "n_blocks": 151144,
+    "E0_partial": 35992346.55501376,
+    "S0_partial": 25342571.431614883,
+    "complete": true,
+    "pinned": {
+      "tx_count": 44013261,
+      "block_count": 151144,
+      "execution_gas": 5440027227711,
+      "state_gas": 3830377616460
+    },
+    "exec_eq_pinned": true,
+    "state_eq_pinned": true,
+    "E0_anchor": 35992346.55501376,
+    "S0_anchor": 25342571.431614883,
+    "E0_rel_err": 0.0,
+    "S0_rel_err": 0.0,
+    "pass": true
+  },
+  "kappa_pq": {
+    "kappa_pq": 1.0041356098691605,
+    "n_blocks": 151144,
+    "mean_exec_pq": 130072230.84537925,
+    "mean_state_pq": 25342571.431614883,
+    "mean_binding_pq": 130610158.84696713,
+    "share_blocks_state_binds_pq": 0.011704070290583814,
+    "kappa_base_source_blocks": 1.1104215669500896,
+    "definition": "kappa_pq = mean over source blocks of max(E'_b, S'_b) / mean of E'_b, with E'_b, S'_b the repriced (frame-transaction) execution and state gas of source block b (PLAN.md 7.2 step 5).",
+    "provenance": {
+      "coverage": {
+        "chunks": [
+          "25168786_25173785",
+          "25173786_25178785",
+          "25178786_25183785",
+          "25183786_25188785",
+          "25188786_25193785",
+          "25193786_25198785",
+          "25198786_25203785",
+          "25203786_25208785",
+          "25208786_25213785",
+          "25213786_25218785",
+          "25218786_25223785",
+          "25223786_25228785",
+          "25228786_25233785",
+          "25233786_25238785",
+          "25238786_25243785",
+          "25243786_25248785",
+          "25248786_25253785",
+          "25253786_25258785",
+          "25258786_25263785",
+          "25263786_25268785",
+          "25268786_25273785",
+          "25273786_25278785",
+          "25278786_25283785",
+          "25283786_25288785",
+          "25288786_25293785",
+          "25293786_25298785",
+          "25298786_25303785",
+          "25303786_25308785",
+          "25308786_25313785",
+          "25313786_25318785",
+          "25318786_25319985"
+        ],
+        "n_chunks": 31,
+        "n_chunks_full": 31,
+        "n_tx": 44013261,
+        "n_tx_full": 44013261,
+        "n_blocks": 151144,
+        "n_blocks_full": 151144,
+        "block_range": [
+          25168786,
+          25319985
+        ],
+        "complete": true
+      },
+      "frame_params": {
+        "verify_gas": 5000,
+        "proof_bytes": 5682,
+        "floor_rule": "P1",
+        "p3_floor_per_byte": 32,
+        "proof_limit": 21300
+      },
+      "source": "scripts/s3a_static.py (results/s3a_static_blocks.parquet)",
+      "script": "scripts/s1e_calibration.py:write_kappa_pq",
+      "generated_utc": "2026-12-18T15:41:53Z"
+    },
+    "by_floor_rule": {
+      "P1": 1.0041356098691605,
+      "P2": 1.0199276038583402,
+      "P3": 1.013324287404735
+    },
+    "by_floor_rule_note": "kappa' recomputed from source blocks repriced under each proof-byte pricing rule (P3 at p3_floor_per_byte = 32); s1f uses the value matching each cell's rule. Added by scripts/s3a_static.py after write_kappa_pq."
+  },
+  "headline": {
+    "baseline": {
+      "E": {
+        "median": 34257452.0,
+        "p90": 56217596.300000004,
+        "p99": 77044011.36000001
+      },
+      "S": {
+        "median": 18833535.0,
+        "p90": 49962150.0,
+        "p99": 124971440.40000026
+      },
+      "max_E_S": {
+        "median": 36006380.5,
+        "p90": 63799802.50000001,
+        "p99": 126146970.0
+      },
+      "bytes": {
+        "median": 177638.5,
+        "p90": 304900.10000000003,
+        "p99": 429024.28
+      },
+      "share_above_target": 0.017129360080453078,
+      "share_above_limit": 0.0011379876144603821,
+      "share_exec_binds": 0.8211374583178955,
+      "wait_share_of_work_in_over_limit_blocks": 0.10582758412373368,
+      "wait_share_of_all_work": 0.0005150530991560686,
+      "share_blocks_above_byte_cap_with_allowance": 0.0
+    },
+    "pq": {
+      "E": {
+        "median": 112823747.5,
+        "p90": 211799570.10000005,
+        "p99": 438093366.3000004
+      },
+      "S": {
+        "median": 18833535.0,
+        "p90": 49962150.0,
+        "p99": 124971440.40000026
+      },
+      "max_E_S": {
+        "median": 113457128.5,
+        "p90": 212385689.4000001,
+        "p99": 438093366.3000004
+      },
+      "bytes": {
+        "median": 1593099.0,
+        "p90": 3083407.400000001,
+        "p99": 6559751.560000011
+      },
+      "share_above_target": 0.6221616471709098,
+      "share_above_limit": 0.11911157571587361,
+      "share_exec_binds": 0.9882959297094162,
+      "wait_share_of_work_in_over_limit_blocks": 0.24335602823913793,
+      "wait_share_of_all_work": 0.03988203119116061,
+      "share_blocks_above_byte_cap_with_allowance": 0.004135129413010109
+    }
+  },
+  "load_tx_seconds": 7.055366083048284,
+  "load_tx_seconds_per_million_rows": 0.1603009166498316,
+  "runtime_seconds": 19.539606916019693
+}

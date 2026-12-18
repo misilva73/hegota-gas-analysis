@@ -1,0 +1,74 @@
+{
+  "kappa_pq": 1.0041356098691605,
+  "n_blocks": 151144,
+  "mean_exec_pq": 130072230.84537925,
+  "mean_state_pq": 25342571.431614883,
+  "mean_binding_pq": 130610158.84696713,
+  "share_blocks_state_binds_pq": 0.011704070290583814,
+  "kappa_base_source_blocks": 1.1104215669500896,
+  "definition": "kappa_pq = mean over source blocks of max(E'_b, S'_b) / mean of E'_b, with E'_b, S'_b the repriced (frame-transaction) execution and state gas of source block b (PLAN.md 7.2 step 5).",
+  "provenance": {
+    "coverage": {
+      "chunks": [
+        "25168786_25173785",
+        "25173786_25178785",
+        "25178786_25183785",
+        "25183786_25188785",
+        "25188786_25193785",
+        "25193786_25198785",
+        "25198786_25203785",
+        "25203786_25208785",
+        "25208786_25213785",
+        "25213786_25218785",
+        "25218786_25223785",
+        "25223786_25228785",
+        "25228786_25233785",
+        "25233786_25238785",
+        "25238786_25243785",
+        "25243786_25248785",
+        "25248786_25253785",
+        "25253786_25258785",
+        "25258786_25263785",
+        "25263786_25268785",
+        "25268786_25273785",
+        "25273786_25278785",
+        "25278786_25283785",
+        "25283786_25288785",
+        "25288786_25293785",
+        "25293786_25298785",
+        "25298786_25303785",
+        "25303786_25308785",
+        "25308786_25313785",
+        "25313786_25318785",
+        "25318786_25319985"
+      ],
+      "n_chunks": 31,
+      "n_chunks_full": 31,
+      "n_tx": 44013261,
+      "n_tx_full": 44013261,
+      "n_blocks": 151144,
+      "n_blocks_full": 151144,
+      "block_range": [
+        25168786,
+        25319985
+      ],
+      "complete": true
+    },
+    "frame_params": {
+      "verify_gas": 5000,
+      "proof_bytes": 5682,
+      "floor_rule": "P1",
+      "p3_floor_per_byte": 32,
+      "proof_limit": 21300
+    },
+    "source": "scripts/s3a_static.py (results/s3a_static_blocks.parquet)",
+    "script": "scripts/s1e_calibration.py:write_kappa_pq",
+    "generated_utc": "2026-12-18T15:41:53Z"
+  },
+  "by_floor_rule": {
+    "P1": 1.0041356098691605,
+    "P2": 1.0199276038583402,
+    "P3": 1.013324287404735
+  },
+  "by_floor_rule_note": "kappa' recomputed from source blocks repriced under each proof-byte pricing rule (P3 at p3_floor_per_byte = 32); s1f uses the value matching each cell's rule. Added by scripts/s3a_static.py after write_kappa_pq."
+}
