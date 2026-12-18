@@ -1,0 +1,126 @@
+{
+  "generated_utc": "2026-12-18T15:49:04Z",
+  "script": "scripts/s1d_demand_classes.py",
+  "frame_params": {
+    "verify_gas": 5000,
+    "proof_bytes": 5682,
+    "floor_rule": "P1",
+    "p3_floor_per_byte": 32,
+    "proof_limit": 21300
+  },
+  "K_chosen": 24,
+  "rule_chosen": "log_equal",
+  "K_chosen_source": "inputs/k_choice.json",
+  "K_values": [
+    1,
+    24,
+    48
+  ],
+  "rules": [
+    "log_equal"
+  ],
+  "coverage": {
+    "chunks": [
+      "25168786_25173785",
+      "25173786_25178785",
+      "25178786_25183785",
+      "25183786_25188785",
+      "25188786_25193785",
+      "25193786_25198785",
+      "25198786_25203785",
+      "25203786_25208785",
+      "25208786_25213785",
+      "25213786_25218785",
+      "25218786_25223785",
+      "25223786_25228785",
+      "25228786_25233785",
+      "25233786_25238785",
+      "25238786_25243785",
+      "25243786_25248785",
+      "25248786_25253785",
+      "25253786_25258785",
+      "25258786_25263785",
+      "25263786_25268785",
+      "25268786_25273785",
+      "25273786_25278785",
+      "25278786_25283785",
+      "25283786_25288785",
+      "25288786_25293785",
+      "25293786_25298785",
+      "25298786_25303785",
+      "25303786_25308785",
+      "25308786_25313785",
+      "25313786_25318785",
+      "25318786_25319985"
+    ],
+    "n_chunks": 31,
+    "n_chunks_full": 31,
+    "n_tx": 44013261,
+    "n_tx_full": 44013261,
+    "n_blocks": 151144,
+    "n_blocks_full": 151144,
+    "block_range": [
+      25168786,
+      25319985
+    ],
+    "complete": true
+  },
+  "units": "gas per source block (trace units, before inputs.rescale_bundles); N_B = coverage.n_blocks",
+  "reporting_groups": {
+    "heavy": "k < 2",
+    "mid_sized": "2 <= k < 8",
+    "floor_bound_small": "k >= 8",
+    "note": "k at the spec FrameParams"
+  },
+  "anchor_checks": {
+    "K1_log_equal": {
+      "sum_E_base": 35992346.55501376,
+      "sum_S_base": 25342571.431614883,
+      "sum_E_pq": 130072230.84537925,
+      "sum_S_pq": 25342571.431614883,
+      "n_tx": 44013261,
+      "work_share_sum": 1.0,
+      "against": "anchors E0, S0 (demand_anchors.json) and the pinned run totals",
+      "E0": 35992346.55501376,
+      "S0": 25342571.431614883,
+      "E_rel_err": 0.0,
+      "S_rel_err": 0.0,
+      "E_x_NB_minus_pinned": 0.0,
+      "S_x_NB_minus_pinned": 0.0,
+      "pass": true
+    },
+    "K24_log_equal": {
+      "sum_E_base": 35992346.55501376,
+      "sum_S_base": 25342571.431614887,
+      "sum_E_pq": 130072230.84537925,
+      "sum_S_pq": 25342571.431614887,
+      "n_tx": 44013261,
+      "work_share_sum": 1.0,
+      "against": "anchors E0, S0 (demand_anchors.json) and the pinned run totals",
+      "E0": 35992346.55501376,
+      "S0": 25342571.431614883,
+      "E_rel_err": 0.0,
+      "S_rel_err": 2.220446049250313e-16,
+      "E_x_NB_minus_pinned": 0.0,
+      "S_x_NB_minus_pinned": 0.00048828125,
+      "pass": true
+    },
+    "K48_log_equal": {
+      "sum_E_base": 35992346.55501376,
+      "sum_S_base": 25342571.431614883,
+      "sum_E_pq": 130072230.84537923,
+      "sum_S_pq": 25342571.431614883,
+      "n_tx": 44013261,
+      "work_share_sum": 0.9999999999999999,
+      "against": "anchors E0, S0 (demand_anchors.json) and the pinned run totals",
+      "E0": 35992346.55501376,
+      "S0": 25342571.431614883,
+      "E_rel_err": 0.0,
+      "S_rel_err": 0.0,
+      "E_x_NB_minus_pinned": 0.0,
+      "S_x_NB_minus_pinned": 0.0,
+      "pass": true
+    }
+  },
+  "all_pass": true
+}

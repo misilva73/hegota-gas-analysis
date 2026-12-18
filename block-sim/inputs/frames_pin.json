@@ -1,0 +1,1069 @@
+{
+  "generated_at": "2026-12-18T14:42:11+00:00",
+  "script": "scripts/s1a_pin_protocol.py",
+  "sources": {
+    "eip_8141": {
+      "repo": "ethereum/EIPs",
+      "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+      "path": "EIPS/eip-8141.md"
+    },
+    "eip_7997": {
+      "repo": "ethereum/EIPs",
+      "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+      "path": "EIPS/eip-7997.md"
+    },
+    "bogota": {
+      "repo": "ethereum/execution-specs",
+      "commit": "10b6ce9c664e44099bca63387faf88504fa68e1f",
+      "branch": "forks/bogota",
+      "paths": [
+        "src/ethereum/forks/bogota/transactions/frame_transaction.py",
+        "src/ethereum/forks/bogota/vm/gas.py",
+        "src/ethereum/forks/bogota/vm/frame_interpreter.py",
+        "src/ethereum/forks/bogota/vm/protocol_verifiers/__init__.py",
+        "src/ethereum/forks/bogota/transactions/__init__.py",
+        "src/ethereum/crypto/lean_sphincs.py"
+      ]
+    },
+    "amsterdam": {
+      "repo": "ethereum/execution-specs",
+      "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+      "branch": "forks/amsterdam",
+      "paths": [
+        "src/ethereum/forks/amsterdam/transactions.py",
+        "src/ethereum/forks/amsterdam/vm/gas.py",
+        "src/ethereum/forks/amsterdam/vm/precompiled_contracts/__init__.py"
+      ]
+    }
+  },
+  "constants": {
+    "FRAME_TX_TYPE": {
+      "value": 6,
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 36,
+          "text": "| `FRAME_TX_TYPE`            | `0x06`            |",
+          "section": "Constants"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "10b6ce9c664e44099bca63387faf88504fa68e1f",
+          "path": "src/ethereum/forks/bogota/transactions/__init__.py",
+          "line": 578,
+          "text": "return b\"\\x06\" + rlp.encode(tx)"
+        }
+      ]
+    },
+    "FRAME_TX_INTRINSIC_COST": {
+      "value": 12000,
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 37,
+          "text": "| `FRAME_TX_INTRINSIC_COST`  | `12000`           |",
+          "section": "Constants"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "10b6ce9c664e44099bca63387faf88504fa68e1f",
+          "path": "src/ethereum/forks/bogota/vm/gas.py",
+          "line": 168,
+          "text": "TX_FRAME_INTRINSIC: Final[ExecutionGas] = ExecutionGas(Uint(12000))"
+        }
+      ]
+    },
+    "FRAME_TX_PER_FRAME_COST": {
+      "value": 475,
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 38,
+          "text": "| `FRAME_TX_PER_FRAME_COST`  | `475`             |",
+          "section": "Constants"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "10b6ce9c664e44099bca63387faf88504fa68e1f",
+          "path": "src/ethereum/forks/bogota/vm/gas.py",
+          "line": 180,
+          "text": "TX_PER_FRAME: Final[ExecutionGas] = ExecutionGas(Uint(475))"
+        }
+      ]
+    },
+    "MAX_FRAMES": {
+      "value": 64,
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 42,
+          "text": "| `MAX_FRAMES`               | `64`              |",
+          "section": "Constants"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "10b6ce9c664e44099bca63387faf88504fa68e1f",
+          "path": "src/ethereum/forks/bogota/transactions/frame_transaction.py",
+          "line": 43,
+          "text": "MAX_FRAMES_PER_TX: Final[Uint] = Uint(64)"
+        }
+      ]
+    },
+    "LEANSPHINCS_VERIFIER": {
+      "value": "0x00000000000000000000000000000000000081a3",
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 45,
+          "text": "| `LEANSPHINCS_VERIFIER`     | `address(0x81a3)` |",
+          "section": "Constants"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "10b6ce9c664e44099bca63387faf88504fa68e1f",
+          "path": "src/ethereum/forks/bogota/vm/protocol_verifiers/__init__.py",
+          "line": 30,
+          "text": "LEANSPHINCS_VERIFIER_ADDRESS = hex_to_address(\"0x81a3\")"
+        }
+      ],
+      "note": "Provisional devnet address; encoded as a 20-byte address in the PROOF frame's target."
+    },
+    "TX_MAX_GAS_LIMIT": {
+      "value": 16777216,
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 55,
+          "text": "| `TX_MAX_GAS_LIMIT` | `16,777,216` | [EIP-7825](./eip-7825.md) |",
+          "section": "Constants"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 153,
+          "text": "TX_MAX_GAS_LIMIT: Final[Uint] = Uint(16_777_216)"
+        }
+      ]
+    },
+    "TX_VALUE_COST": {
+      "value": 6000,
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 56,
+          "text": "| `TX_VALUE_COST` | `6,000` | [EIP-2780](./eip-2780.md) |",
+          "section": "Constants"
+        }
+      ]
+    },
+    "STANDARD_TOKEN_COST": {
+      "value": 4,
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 61,
+          "text": "| `STANDARD_TOKEN_COST` | `4` | [EIP-7976](./eip-7976.md) |",
+          "section": "Constants"
+        }
+      ]
+    },
+    "TOTAL_COST_FLOOR_PER_TOKEN": {
+      "value": 16,
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 62,
+          "text": "| `TOTAL_COST_FLOOR_PER_TOKEN` | `16` | [EIP-7976](./eip-7976.md) |",
+          "section": "Constants"
+        }
+      ]
+    },
+    "FLOOR_GAS_PER_BYTE": {
+      "value": 64,
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 63,
+          "text": "| `FLOOR_GAS_PER_BYTE` | `64` | `TOTAL_COST_FLOOR_PER_TOKEN * 4`, [EIP-7976](./eip-7976.md) |",
+          "section": "Constants"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "10b6ce9c664e44099bca63387faf88504fa68e1f",
+          "path": "src/ethereum/forks/bogota/vm/gas.py",
+          "line": 189,
+          "text": "TX_FRAME_FLOOR_PER_BYTE: Final[ExecutionGas] = ExecutionGas(\n        Uint(4) * TX_DATA_TOKEN_FLOOR\n    )"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "10b6ce9c664e44099bca63387faf88504fa68e1f",
+          "path": "src/ethereum/forks/bogota/vm/gas.py",
+          "line": 150,
+          "text": "TX_DATA_TOKEN_FLOOR: Final[ExecutionGas] = ExecutionGas(Uint(16))"
+        }
+      ]
+    },
+    "MODE_VERIFY": {
+      "value": 1,
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 119,
+          "text": "| 1       | `VERIFY` mode  | Frame identifies as transaction validation |",
+          "section": "Mode"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "10b6ce9c664e44099bca63387faf88504fa68e1f",
+          "path": "src/ethereum/forks/bogota/transactions/frame_transaction.py",
+          "line": 111,
+          "text": "VERIFY = Uint(1)"
+        }
+      ]
+    },
+    "MODE_SENDER": {
+      "value": 2,
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 120,
+          "text": "| 2       | `SENDER` mode  | Execute frame as `sender`                  |",
+          "section": "Mode"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "10b6ce9c664e44099bca63387faf88504fa68e1f",
+          "path": "src/ethereum/forks/bogota/transactions/frame_transaction.py",
+          "line": 116,
+          "text": "SENDER = Uint(2)"
+        }
+      ]
+    },
+    "MODE_PROOF": {
+      "value": 3,
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 121,
+          "text": "| 3       | `PROOF` mode   | Prove a claim with the verifier at `target` |",
+          "section": "Mode"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "10b6ce9c664e44099bca63387faf88504fa68e1f",
+          "path": "src/ethereum/forks/bogota/transactions/frame_transaction.py",
+          "line": 123,
+          "text": "PROOF = Uint(3)"
+        }
+      ]
+    },
+    "APPROVE_EXECUTION_AND_PAYMENT": {
+      "value": 3,
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 765,
+          "text": "- `APPROVE_EXECUTION_AND_PAYMENT` (`0x3`): Approval of payment and execution.",
+          "section": "Scope Operand"
+        }
+      ],
+      "note": "The VERIFY frame's flags carry this scope (one RLP byte, 0x03)."
+    },
+    "PAYLOAD_LAYOUT": {
+      "value": {
+        "tx": [
+          "chain_id",
+          "nonce_keys",
+          "nonce",
+          "sender",
+          "frames",
+          "fees",
+          "blob_versioned_hashes"
+        ],
+        "frame": [
+          "mode",
+          "flags",
+          "target",
+          [
+            "limits.execution",
+            "limits.state"
+          ],
+          "value",
+          "data"
+        ],
+        "fees": [
+          "max_fee",
+          "max_priority_fee_per_gas"
+        ]
+      },
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 77,
+          "text": "[chain_id, nonce_keys, nonce, sender, frames, fees, blob_versioned_hashes]",
+          "section": "Payload Encoding"
+        },
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 79,
+          "text": "frames = [[mode, flags, target, limits, value, data], ...]"
+        },
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 80,
+          "text": "limits = [execution, state]"
+        },
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 81,
+          "text": "fees = [max_fee, max_priority_fee_per_gas]"
+        }
+      ],
+      "note": "Encoded as 0x06 || rlp(payload). A null target (resolves to tx.sender) encodes as the empty string 0x80. nonce_keys must be empty (0xc0). No authorization list and no access list."
+    },
+    "FLOOR_RULE": {
+      "value": "FRAME_TX_INTRINSIC_COST + FLOOR_GAS_PER_BYTE * sum(len(rlp(frame)))",
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 541,
+          "text": "content_bytes = sum(len(rlp(frame)) for frame in tx.frames)",
+          "section": "Gas Accounting"
+        },
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 543,
+          "text": "calldata_floor_gas = FRAME_TX_INTRINSIC_COST + FLOOR_GAS_PER_BYTE * content_bytes",
+          "section": "Gas Accounting"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "10b6ce9c664e44099bca63387faf88504fa68e1f",
+          "path": "src/ethereum/forks/bogota/transactions/frame_transaction.py",
+          "line": 753,
+          "text": "content_bytes += ulen(rlp.encode(frame))"
+        }
+      ]
+    },
+    "PROOF_CLAIM_LENGTH": {
+      "value": 64,
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 206,
+          "text": "data = key (32 bytes) || msg (32 bytes) || proof",
+          "section": "Proof Frames"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "10b6ce9c664e44099bca63387faf88504fa68e1f",
+          "path": "src/ethereum/forks/bogota/transactions/frame_transaction.py",
+          "line": 81,
+          "text": "PROOF_CLAIM_LENGTH: Final[int] = 64"
+        }
+      ]
+    },
+    "PROOF_HEADER_PRICING": {
+      "value": {
+        "key_bytes": 32,
+        "key_nonzero_bytes": 32,
+        "msg_bytes": 32,
+        "msg_nonzero_bytes": 0
+      },
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 209,
+          "text": "`key` is not zero, and an address is left-padded to 32 bytes. A zero `msg` stands for the canonical signature hash `compute_sig_hash(tx)`, since the encoded `msg` is itself covered by the hash. The `proof` is the rest of `data`. A proof frame's `flags`, `value`, and `limits.state` are zero.",
+          "section": "Proof Frames"
+        },
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 521,
+          "text": "return tokens_in(frame.data[0:64]) + floor_tokens_in(frame.data[64:])",
+          "section": "Gas Accounting"
+        },
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 254,
+          "text": "A key that is an address is left-padded to 32 bytes. The hash of a leanSPHINCS public key is `keccak256(pk)`. Each function below returns whether its signature is valid.",
+          "section": "Protocol Verifiers"
+        }
+      ],
+      "note": "The 64-byte header is key || msg at ordinary 4/16 token pricing. key = keccak256(pk) is a hash, priced as 32 nonzero bytes (each byte is zero with probability 1/256; the expected saving is 1.5 gas). msg is encoded as 32 zero bytes, which stands for the signature hash: the signature hash cannot be written into msg because msg is itself covered by the hash. Header cost = 32*16 + 32*4 = 640 gas."
+    },
+    "LEANSPHINCS_PROOF_BYTES": {
+      "value": 5682,
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 252,
+          "text": "| `LEANSPHINCS_VERIFIER` | public key hash    | `pk (36 bytes) || signature (5646 bytes)`    | 21200    |",
+          "section": "Protocol Verifiers"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "10b6ce9c664e44099bca63387faf88504fa68e1f",
+          "path": "src/ethereum/crypto/lean_sphincs.py",
+          "line": 23,
+          "text": "PUBLIC_KEY_LENGTH: Final[int] = 36"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "10b6ce9c664e44099bca63387faf88504fa68e1f",
+          "path": "src/ethereum/crypto/lean_sphincs.py",
+          "line": 29,
+          "text": "SIGNATURE_LENGTH: Final[int] = 5646"
+        }
+      ],
+      "note": "Proof bytes after the 64-byte claim: public key (36) || signature (5,646)."
+    },
+    "LEANSPHINCS_VERIFIER_GAS": {
+      "value": 21200,
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 252,
+          "text": "| `LEANSPHINCS_VERIFIER` | public key hash    | `pk (36 bytes) || signature (5646 bytes)`    | 21200    |",
+          "section": "Protocol Verifiers"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "10b6ce9c664e44099bca63387faf88504fa68e1f",
+          "path": "src/ethereum/forks/bogota/vm/gas.py",
+          "line": 207,
+          "text": "PROTOCOL_VERIFIER_LEANSPHINCS: Final[ExecutionGas] = ExecutionGas(\n        Uint(21200)\n    )"
+        }
+      ]
+    },
+    "PROOF_FRAME_LIMIT": {
+      "value": 21300,
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 219,
+          "text": "The verifier is either a [protocol verifier](#protocol-verifiers) or a contract. A proof frame evaluates a protocol verifier as specified by the EIP that defines it, and calls a contract verifier in the [pure context](#pure-context), on the input `key || msg || proof`: its `data`, with the canonical signature hash in place of a zero `msg`. For a contract verifier, the claim holds if and only if the call succeeds, whatever it returns. The verifier checks the proof against both `key` and `msg` and rejects it by reverting or halting exceptionally; the protocol performs no check of its own, so a claim is only as sound as its verifier ([Verifier Trust](#verifier-trust)). If the claim of any proof frame does not hold, the transaction is invalid. A proof frame is charged its full `limits.execution`, whatever its verifier consumes. [Behavior](#behavior) specifies how the frame executes.",
+          "section": "Proof Frames"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "10b6ce9c664e44099bca63387faf88504fa68e1f",
+          "path": "src/ethereum/forks/bogota/vm/frame_interpreter.py",
+          "line": 417,
+          "text": "accessed_addresses.update(PROTOCOL_VERIFIERS.keys())"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "10b6ce9c664e44099bca63387faf88504fa68e1f",
+          "path": "src/ethereum/forks/bogota/vm/frame_interpreter.py",
+          "line": 422,
+          "text": "charge_gas_from_meter(gas_meter, GasCosts.WARM_ACCESS)"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 76,
+          "text": "WARM_ACCESS: Final[ExecutionGas] = ExecutionGas(Uint(100))"
+        }
+      ],
+      "note": "Tightest limit = verifier gas 21,200 + warm entry 100 (protocol verifiers are prewarmed in the proof frame's own access sets); charged in full. Matches the overview's 21,300."
+    },
+    "VALUE_COST_RULE": {
+      "value": "TX_VALUE_COST if value > 0 and target is not None and target != tx.sender",
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 512,
+          "text": "def value_cost(frame):\n    if frame.value > 0 and frame.target is not None and frame.target != tx.sender:",
+          "section": "Gas Accounting"
+        }
+      ]
+    },
+    "FRAME_TARGET_ACCESS": {
+      "value": {
+        "cold": 3000,
+        "warm": 100
+      },
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 444,
+          "text": "- Charge the resolved target's warm or cold account access ([EIP-2929](./eip-2929.md)) from `gas_left`, before the balance check and before dispatch. Resolving the target's code is how the frame is dispatched, so the charge applies uniformly, whether the frame goes on to run contract code, delegated code, or the [default code](#default-code). If `gas_left` cannot cover the charge, the frame halts exceptionally. A proof frame charges it against its own access sets ([Pure Context](#pure-context)).",
+          "section": "Behavior"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "10b6ce9c664e44099bca63387faf88504fa68e1f",
+          "path": "src/ethereum/forks/bogota/vm/frame_interpreter.py",
+          "line": 722,
+          "text": "warm_addresses={tx.sender},"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "10b6ce9c664e44099bca63387faf88504fa68e1f",
+          "path": "src/ethereum/forks/bogota/vm/frame_interpreter.py",
+          "line": 541,
+          "text": "accessed_addresses.add(block_env.coinbase)\n    accessed_addresses.update(PRE_COMPILED_CONTRACTS.keys())"
+        }
+      ],
+      "note": "Charged inside each frame's execution limit. Warm at frame start: tx.sender, coinbase, precompiles."
+    },
+    "NO_AUTH_OR_ACCESS_LIST": {
+      "value": true,
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 1327,
+          "text": "### No authorization list"
+        },
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-8141.md",
+          "line": 1331,
+          "text": "### No access list"
+        }
+      ]
+    },
+    "AMS_TX_BASE": {
+      "value": 12000,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 143,
+          "text": "TX_BASE: Final[ExecutionGas] = ExecutionGas(Uint(12000))"
+        }
+      ]
+    },
+    "AMS_TX_VALUE_COST": {
+      "value": 6000,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 144,
+          "text": "TX_VALUE_COST: Final[ExecutionGas] = ExecutionGas(Uint(6000))"
+        }
+      ]
+    },
+    "AMS_TX_DATA_TOKEN_STANDARD": {
+      "value": 4,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 145,
+          "text": "TX_DATA_TOKEN_STANDARD: Final[ExecutionGas] = ExecutionGas(Uint(4))"
+        }
+      ]
+    },
+    "AMS_TX_DATA_TOKEN_FLOOR": {
+      "value": 16,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 146,
+          "text": "TX_DATA_TOKEN_FLOOR: Final[ExecutionGas] = ExecutionGas(Uint(16))"
+        }
+      ]
+    },
+    "AMS_COLD_ACCOUNT_ACCESS": {
+      "value": 3000,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 77,
+          "text": "COLD_ACCOUNT_ACCESS: Final[ExecutionGas] = ExecutionGas(Uint(3000))"
+        }
+      ]
+    },
+    "AMS_WARM_ACCESS": {
+      "value": 100,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 76,
+          "text": "WARM_ACCESS: Final[ExecutionGas] = ExecutionGas(Uint(100))"
+        }
+      ]
+    },
+    "AMS_COLD_STORAGE_ACCESS": {
+      "value": 2100,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 78,
+          "text": "COLD_STORAGE_ACCESS: Final[ExecutionGas] = ExecutionGas(Uint(2100))"
+        }
+      ]
+    },
+    "AMS_ACCOUNT_WRITE": {
+      "value": 9000,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 85,
+          "text": "ACCOUNT_WRITE: Final[ExecutionGas] = ExecutionGas(Uint(9000))"
+        }
+      ]
+    },
+    "AMS_CODE_INIT_PER_WORD": {
+      "value": 2,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 89,
+          "text": "CODE_INIT_PER_WORD: Final[ExecutionGas] = ExecutionGas(Uint(2))"
+        }
+      ]
+    },
+    "AMS_MEMORY_PER_WORD": {
+      "value": 3,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 94,
+          "text": "MEMORY_PER_WORD: Final[ExecutionGas] = ExecutionGas(Uint(3))"
+        }
+      ]
+    },
+    "AMS_OPCODE_KECCAK256_PER_WORD": {
+      "value": 6,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 246,
+          "text": "OPCODE_KECCAK256_PER_WORD: Final[ExecutionGas] = ExecutionGas(Uint(6))"
+        }
+      ]
+    },
+    "AMS_OPCODE_COPY_PER_WORD": {
+      "value": 3,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 242,
+          "text": "OPCODE_COPY_PER_WORD: Final[ExecutionGas] = ExecutionGas(Uint(3))"
+        }
+      ]
+    },
+    "AMS_PRECOMPILE_ECRECOVER": {
+      "value": 3000,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 103,
+          "text": "PRECOMPILE_ECRECOVER: Final[ExecutionGas] = ExecutionGas(Uint(3000))"
+        }
+      ]
+    },
+    "AMS_AUTH_TUPLE_BYTES": {
+      "value": 101,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 157,
+          "text": "AUTH_TUPLE_BYTES: Final[Uint] = Uint(101)"
+        }
+      ]
+    },
+    "AMS_VERY_LOW": {
+      "value": 3,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 70,
+          "text": "VERY_LOW: Final[ExecutionGas] = ExecutionGas(Uint(3))"
+        }
+      ]
+    },
+    "AMS_BASE": {
+      "value": 2,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 69,
+          "text": "BASE: Final[ExecutionGas] = ExecutionGas(Uint(2))"
+        }
+      ]
+    },
+    "AMS_HIGH": {
+      "value": 10,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 73,
+          "text": "HIGH: Final[ExecutionGas] = ExecutionGas(Uint(10))"
+        }
+      ]
+    },
+    "AMS_OPCODE_JUMPDEST": {
+      "value": 1,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 197,
+          "text": "OPCODE_JUMPDEST: Final[ExecutionGas] = ExecutionGas(Uint(1))"
+        }
+      ]
+    },
+    "AMS_CREATE_ACCESS": {
+      "value": 12000,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 90,
+          "text": "CREATE_ACCESS: Final[ExecutionGas] = ACCOUNT_WRITE + COLD_ACCOUNT_ACCESS"
+        }
+      ]
+    },
+    "AMS_TX_ACCESS_LIST_ADDRESS": {
+      "value": 2900,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 147,
+          "text": "TX_ACCESS_LIST_ADDRESS: Final[ExecutionGas] = (\n        COLD_ACCOUNT_ACCESS - WARM_ACCESS\n    )"
+        }
+      ]
+    },
+    "AMS_TX_ACCESS_LIST_STORAGE_KEY": {
+      "value": 2000,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 150,
+          "text": "TX_ACCESS_LIST_STORAGE_KEY: Final[ExecutionGas] = (\n        COLD_STORAGE_ACCESS - WARM_ACCESS\n    )"
+        }
+      ]
+    },
+    "AMS_EXECUTION_PER_AUTH_BASE_COST": {
+      "value": 7816,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 158,
+          "text": "EXECUTION_PER_AUTH_BASE_COST: Final[ExecutionGas] = ExecutionGas(\n        AUTH_TUPLE_BYTES * TX_DATA_TOKEN_FLOOR\n        + PRECOMPILE_ECRECOVER\n        + COLD_ACCOUNT_ACCESS\n        + Uint(2) * WARM_ACCESS\n    )"
+        }
+      ]
+    },
+    "AMS_ACCESS_LIST_ADDRESS_FLOOR_TOKENS": {
+      "value": 80,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/transactions.py",
+          "line": 69,
+          "text": "ACCESS_LIST_ADDRESS_FLOOR_TOKENS = Uint(80)"
+        }
+      ]
+    },
+    "AMS_ACCESS_LIST_STORAGE_KEY_FLOOR_TOKENS": {
+      "value": 128,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/transactions.py",
+          "line": 77,
+          "text": "ACCESS_LIST_STORAGE_KEY_FLOOR_TOKENS = Uint(128)"
+        }
+      ]
+    },
+    "AMS_MEMORY_QUADRATIC_DIVISOR": {
+      "value": 512,
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 756,
+          "text": "quadratic_cost = size_in_words ** Uint(2) // Uint(512)"
+        }
+      ]
+    },
+    "AMS_INIT_CODE_COST_RULE": {
+      "value": "2 * ceil(len/32)",
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/gas.py",
+          "line": 882,
+          "text": "GasCosts.CODE_INIT_PER_WORD * ceil32(init_code_length) // Uint(32)"
+        }
+      ]
+    },
+    "AMS_INTRINSIC_RULES": {
+      "value": {
+        "intrinsic": "TX_BASE + recipient + init_code + 4*tokens + AL entries + AL data surcharge + 7816*n_auth",
+        "recipient": "create: CREATE_ACCESS (12,000); self-transfer: 0; else COLD_ACCOUNT_ACCESS (3,000) + 6,000 if value > 0",
+        "floor": "TX_BASE + recipient + 64*len(data) + AL data surcharge",
+        "tokens": "zero byte 1, nonzero byte 4"
+      },
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/transactions.py",
+          "line": 740,
+          "text": "recipient_execution_gas = GasCosts.CREATE_ACCESS\n        init_code_gas = init_code_cost(ulen(tx.data))"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/transactions.py",
+          "line": 742,
+          "text": "elif not is_self_transfer:\n        recipient_execution_gas = GasCosts.COLD_ACCOUNT_ACCESS\n        if tx.value > U256(0):\n            recipient_execution_gas += GasCosts.TX_VALUE_COST"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/transactions.py",
+          "line": 773,
+          "text": "floor_tokens_in_calldata = ulen(tx.data) * GasCosts.TX_DATA_TOKEN_STANDARD"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/transactions.py",
+          "line": 777,
+          "text": "base_execution_gas = GasCosts.TX_BASE + recipient_execution_gas"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/transactions.py",
+          "line": 780,
+          "text": "data_floor_gas_cost = (\n        base_execution_gas\n        + floor_tokens_in_calldata * GasCosts.TX_DATA_TOKEN_FLOOR\n        + access_list_data_cost\n    )"
+        },
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/transactions.py",
+          "line": 788,
+          "text": "base_execution_gas\n            + init_code_gas\n            + data_cost\n            + access_list_cost\n            + access_list_data_cost\n            + auth_cost"
+        }
+      ]
+    },
+    "AMS_PRECOMPILES": {
+      "value": [
+        "0x0000000000000000000000000000000000000001",
+        "0x0000000000000000000000000000000000000002",
+        "0x0000000000000000000000000000000000000003",
+        "0x0000000000000000000000000000000000000004",
+        "0x0000000000000000000000000000000000000005",
+        "0x0000000000000000000000000000000000000006",
+        "0x0000000000000000000000000000000000000007",
+        "0x0000000000000000000000000000000000000008",
+        "0x0000000000000000000000000000000000000009",
+        "0x000000000000000000000000000000000000000a",
+        "0x000000000000000000000000000000000000000b",
+        "0x000000000000000000000000000000000000000c",
+        "0x000000000000000000000000000000000000000d",
+        "0x000000000000000000000000000000000000000e",
+        "0x000000000000000000000000000000000000000f",
+        "0x0000000000000000000000000000000000000010",
+        "0x0000000000000000000000000000000000000011",
+        "0x0000000000000000000000000000000000000100"
+      ],
+      "sources": [
+        {
+          "repo": "ethereum/execution-specs",
+          "commit": "16898000911c1e3caa57be08509536c10ae92d3e",
+          "path": "src/ethereum/forks/amsterdam/vm/precompiled_contracts/__init__.py",
+          "line": 38,
+          "text": "ECRECOVER_ADDRESS = hex_to_address(\"0x01\")"
+        }
+      ],
+      "note": "Frame targets that are precompiles are warm (100), like tx.sender and the coinbase."
+    },
+    "EIP7997_FACTORY_ADDRESS": {
+      "value": "0x4e59b44847b379578588920ca78fbf26c0b4956c",
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-7997.md",
+          "line": 36,
+          "text": "* `FACTORY_ADDRESS` = `0x4e59b44847b379578588920cA78FbF26c0B4956C`",
+          "section": "Specification"
+        }
+      ]
+    },
+    "EIP7997_FACTORY_STATIC_GAS": {
+      "value": 81,
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-7997.md",
+          "line": 41,
+          "text": "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe03601600081602082378035828234f58015156039578182fd5b8082525050506014600cf3",
+          "section": "Specification"
+        },
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-7997.md",
+          "line": 46,
+          "text": "This is a contract that invokes the `CREATE2` instruction ([EIP-1014](./eip-1014.md)) with a salt equal to the first 32 bytes of the call's input data, init code equal to the remaining data, and value equal to the call's value. If input data is smaller than 32 bytes, the contract will attempt to copy close to 2^256 bytes of calldata and should revert as a result. If contract creation fails (`CREATE2` outputs `0`), the call reverts with empty return data. When successful, the address is returned in exactly 20 bytes of data with no padding.",
+          "section": "Specification"
+        }
+      ],
+      "note": "Sum of the base costs of the opcodes on the success path (PUSH32 .. RETURN) at Amsterdam prices; 29 opcodes. CALLDATACOPY copies the init code to memory offset 0; MSTORE then writes the address at offset 0, so memory is max(w, 1) words."
+    },
+    "FACTORY_CREATE_RULE": {
+      "value": "SENDER frame to the factory with data salt(32 zero bytes) || initcode; its execution = cold factory access 3,000 + 81 static + 3w (CALLDATACOPY per word) + memory 3m + floor(m^2/512) with m = max(w, 1) + CREATE2 (CREATE_ACCESS 12,000 + 6w hashing + 2w init-code) + body. Relative to the legacy creation, whose intrinsic held 12,000 + 2w, the extra is 3,081 + 12w + floor(m^2/512) + 3(m - w).",
+      "sources": [
+        {
+          "repo": "ethereum/EIPs",
+          "commit": "2a8d5a46622e01fe04eb602965c33fdd1cc6d57f",
+          "path": "EIPS/eip-7997.md",
+          "line": 46,
+          "text": "This is a contract that invokes the `CREATE2` instruction ([EIP-1014](./eip-1014.md)) with a salt equal to the first 32 bytes of the call's input data, init code equal to the remaining data, and value equal to the call's value. If input data is smaller than 32 bytes, the contract will attempt to copy close to 2^256 bytes of calldata and should revert as a result. If contract creation fails (`CREATE2` outputs `0`), the call reverts with empty return data. When successful, the address is returned in exactly 20 bytes of data with no padding.",
+          "section": "Specification"
+        }
+      ]
+    }
+  },
+  "modelling_defaults": {
+    "verify_gas": {
+      "value": 5000,
+      "source": "PLAN.md Section 4.2 (default; sensitivity 2,000 and 10,000). Gas used by the VERIFY frame including its warm entry to the sender; also its declared limit."
+    },
+    "proof_bytes": {
+      "value": 5682,
+      "source": "LEANSPHINCS_PROOF_BYTES"
+    },
+    "proof_limit": {
+      "value": 21300,
+      "source": "PROOF_FRAME_LIMIT"
+    },
+    "floor_rule": {
+      "value": "P1",
+      "source": "EIP-8141 (spec). P2/P3 are PLAN.md Section 8 counterfactuals."
+    },
+    "p3_floor_per_byte": {
+      "value": 32,
+      "source": "PLAN.md Section 8 / INTERFACES.md Section 2"
+    },
+    "value_bytes": {
+      "value": 8,
+      "source": "Assumption: the joined data has only value > 0, not the amount; 8 bytes covers 0.0003-18 ETH. Affects only the SENDER frame's encoding (64 gas/byte)."
+    },
+    "nonce_bytes": {
+      "value": 2,
+      "source": "Assumption for size_pq only (nonce < 65,536)."
+    },
+    "salt": {
+      "value": "32 zero bytes",
+      "source": "Assumption: the cheapest salt (4 gas/byte intrinsic)."
+    }
+  }
+}

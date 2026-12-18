@@ -1,0 +1,35 @@
+{
+  "source_repository": "eip-8483-spam-analysis",
+  "source_url": "https://github.com/misilva73/eip-8483-spam-analysis",
+  "commit": "e18da5a",
+  "commit_full": "e18da5a08a8b96ec4ad2750beb2fa92454e9fb6e",
+  "note": "Copied byte for byte with `git show <commit>:<path>`; do not edit. Rerun scripts/s1e_calibration.py to refresh.",
+  "files": [
+    {
+      "file": "demand_anchors.json",
+      "source_path": "inputs/demand_anchors.json",
+      "sha256": "7213472a7c2663513b128058f708cd140b9f4466b804c780a0a292e3f0a9e6b7",
+      "bytes": 5081
+    },
+    {
+      "file": "demand_cases.csv",
+      "source_path": "inputs/demand_cases.csv",
+      "sha256": "e5757c0903ea10a9282ab721bf2fada4f1b4bfb9e8bd302ab5c2db06287ce1c7",
+      "bytes": 1347
+    },
+    {
+      "file": "glamsterdam_block_calibration.json",
+      "source_path": "inputs/references/glamsterdam_block_calibration.json",
+      "sha256": "feadd3452bd430baa4c136811231ec0acd0e0b1a06c3d3abf47ac1c75d004b88",
+      "bytes": 3930
+    },
+    {
+      "file": "glamsterdam_tip_curve.csv",
+      "source_path": "inputs/references/glamsterdam_tip_curve.csv",
+      "sha256": "ca33719b92a9da3525f0d65afcba4fc567fc6c59148bf5c3e4409f7c6f7f11ff",
+      "bytes": 12323
+    }
+  ],
+  "script": "scripts/s1e_calibration.py",
+  "generated_utc": "2026-12-18T14:39:26Z"
+}

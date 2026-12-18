@@ -1,0 +1,647 @@
+{
+  "generated_at": "2026-12-18T15:36:30+00:00",
+  "script": "scripts/s1c_reprice.py",
+  "params": {
+    "verify_gas": 5000,
+    "proof_bytes": 5682,
+    "floor_rule": "P1",
+    "p3_floor_per_byte": 32,
+    "proof_limit": 21300
+  },
+  "coverage": {
+    "chunks": [
+      "25168786_25173785",
+      "25173786_25178785",
+      "25178786_25183785",
+      "25183786_25188785",
+      "25188786_25193785",
+      "25193786_25198785",
+      "25198786_25203785",
+      "25203786_25208785",
+      "25208786_25213785",
+      "25213786_25218785",
+      "25218786_25223785",
+      "25223786_25228785",
+      "25228786_25233785",
+      "25233786_25238785",
+      "25238786_25243785",
+      "25243786_25248785",
+      "25248786_25253785",
+      "25253786_25258785",
+      "25258786_25263785",
+      "25263786_25268785",
+      "25268786_25273785",
+      "25273786_25278785",
+      "25278786_25283785",
+      "25283786_25288785",
+      "25288786_25293785",
+      "25293786_25298785",
+      "25298786_25303785",
+      "25303786_25308785",
+      "25308786_25313785",
+      "25313786_25318785",
+      "25318786_25319985"
+    ],
+    "n_chunks": 31,
+    "rows": 44013261,
+    "blocks": 151144,
+    "complete": true,
+    "expected_rows": 44013261,
+    "expected_blocks": 151144
+  },
+  "identity": {
+    "total": {
+      "rows": 44013261,
+      "intrinsic_null": 0,
+      "intrinsic_mismatch": 0,
+      "floor_mismatch": 0,
+      "exec_raw_mismatch": 0,
+      "exec_gas_mismatch": 0,
+      "exec_gas_not_max": 0,
+      "negative_body": 0,
+      "legacy_invalid": 1
+    },
+    "by_tx_type": {
+      "0": {
+        "rows": 5104297,
+        "intrinsic_null": 0,
+        "intrinsic_mismatch": 0,
+        "floor_mismatch": 0,
+        "exec_raw_mismatch": 0,
+        "exec_gas_mismatch": 0,
+        "exec_gas_not_max": 0,
+        "negative_body": 0,
+        "legacy_invalid": 1
+      },
+      "1": {
+        "rows": 46802,
+        "intrinsic_null": 0,
+        "intrinsic_mismatch": 0,
+        "floor_mismatch": 0,
+        "exec_raw_mismatch": 0,
+        "exec_gas_mismatch": 0,
+        "exec_gas_not_max": 0,
+        "negative_body": 0,
+        "legacy_invalid": 0
+      },
+      "2": {
+        "rows": 38170967,
+        "intrinsic_null": 0,
+        "intrinsic_mismatch": 0,
+        "floor_mismatch": 0,
+        "exec_raw_mismatch": 0,
+        "exec_gas_mismatch": 0,
+        "exec_gas_not_max": 0,
+        "negative_body": 0,
+        "legacy_invalid": 0
+      },
+      "3": {
+        "rows": 212364,
+        "intrinsic_null": 0,
+        "intrinsic_mismatch": 0,
+        "floor_mismatch": 0,
+        "exec_raw_mismatch": 0,
+        "exec_gas_mismatch": 0,
+        "exec_gas_not_max": 0,
+        "negative_body": 0,
+        "legacy_invalid": 0
+      },
+      "4": {
+        "rows": 478831,
+        "intrinsic_null": 0,
+        "intrinsic_mismatch": 0,
+        "floor_mismatch": 0,
+        "exec_raw_mismatch": 0,
+        "exec_gas_mismatch": 0,
+        "exec_gas_not_max": 0,
+        "negative_body": 0,
+        "legacy_invalid": 0
+      }
+    },
+    "pass": true,
+    "null_intrinsic_rule": "I_i taken from the Amsterdam rule (intrinsic_rule); reported as intrinsic_null",
+    "legacy_invalid_rule": "rows whose Amsterdam intrinsic gas or floor exceeds 16,777,216 are invalid; the replay records zero gas (and zero floor) for them, which the reconstruction mirrors. They keep zero gas in the frame version and count as over_tx_cap."
+  },
+  "fixture": {
+    "frame_lengths": [
+      5781,
+      11,
+      31
+    ],
+    "floor_gas": 384672,
+    "expected_floor_gas": 384672,
+    "intrinsic_all_nonzero_key": 104977,
+    "expected_intrinsic": 104977,
+    "pass": true
+  },
+  "hand_checks": {
+    "transfer": {
+      "exec_gas": 21000,
+      "intrinsic_legacy": 21000,
+      "floor_legacy": 21000,
+      "intrinsic_pq": 110977,
+      "sender_exec": 3000,
+      "sender_frame_len": 39,
+      "floor_pq": 385184,
+      "exec_gas_pq": 385184,
+      "floor_binds_pq": true,
+      "ratio": 18.342095238095236
+    },
+    "erc20_transfer": {
+      "exec_gas": 45000,
+      "intrinsic_legacy": 15656,
+      "floor_legacy": 19352,
+      "intrinsic_pq": 105633,
+      "sender_exec": 32344,
+      "sender_frame_len": 101,
+      "floor_pq": 389152,
+      "exec_gas_pq": 389152,
+      "floor_binds_pq": true,
+      "ratio": 8.647822222222223
+    },
+    "swap": {
+      "exec_gas": 150000,
+      "intrinsic_legacy": 23360,
+      "floor_legacy": 37640,
+      "intrinsic_pq": 113337,
+      "sender_exec": 129640,
+      "sender_frame_len": 307,
+      "floor_pq": 402336,
+      "exec_gas_pq": 402336,
+      "floor_binds_pq": true,
+      "ratio": 2.68224
+    },
+    "creation": {
+      "exec_gas": 1200000,
+      "intrinsic_legacy": 86314,
+      "floor_legacy": 344000,
+      "intrinsic_pq": 167105,
+      "sender_exec": 1131013,
+      "sender_frame_len": 5071,
+      "floor_pq": 707232,
+      "exec_gas_pq": 1324418,
+      "floor_binds_pq": false,
+      "ratio": 1.1036816666666667
+    },
+    "large_calldata": {
+      "exec_gas": 7695000,
+      "intrinsic_legacy": 1695000,
+      "floor_legacy": 7695000,
+      "intrinsic_pq": 1784977,
+      "sender_exec": 308000,
+      "sender_frame_len": 120038,
+      "floor_pq": 8065120,
+      "exec_gas_pq": 8065120,
+      "floor_binds_pq": true,
+      "ratio": 1.0480987654320988
+    }
+  },
+  "floor_branch": {
+    "rule": "predicted: x_i < T + 64 * n_input_bytes, T = 12,000 + 64*(proof frame + VERIFY frame + 36 bytes) - fixed I' - proof limit - v + 12,000 (cold-target call, body unchanged)",
+    "T": 265715,
+    "share_floor_baseline": 0.03748706554599533,
+    "share_floor_pq": 0.9460724348509418,
+    "share_predicted_pq": 0.9450339978217019,
+    "share_switch_body_to_floor": 0.9085853693049465,
+    "by_calldata_bytes": {
+      "0": {
+        "n_tx": 19871153,
+        "floor_share": 0.0,
+        "floor_share_pq": 0.9999814303679309,
+        "predicted_pq": 0.999981480692137
+      },
+      "1-4": {
+        "n_tx": 445838,
+        "floor_share": 0.020157546014471624,
+        "floor_share_pq": 0.948979225638012,
+        "predicted_pq": 0.9490263279487168
+      },
+      "5-68": {
+        "n_tx": 12172757,
+        "floor_share": 0.02400647610068943,
+        "floor_share_pq": 0.9911310149377006,
+        "predicted_pq": 0.9906351535646362
+      },
+      "69-260": {
+        "n_tx": 4248269,
+        "floor_share": 0.05755285270306565,
+        "floor_share_pq": 0.9124109137156804,
+        "predicted_pq": 0.909205137433623
+      },
+      "261-1k": {
+        "n_tx": 3322223,
+        "floor_share": 0.09377817202517712,
+        "floor_share_pq": 0.8473618417547528,
+        "predicted_pq": 0.845026357351689
+      },
+      "1k-10k": {
+        "n_tx": 3628826,
+        "floor_share": 0.17291901017023137,
+        "floor_share_pq": 0.657259400147596,
+        "predicted_pq": 0.6522178247179666
+      },
+      "10k-100k": {
+        "n_tx": 320012,
+        "floor_share": 0.5031842555904154,
+        "floor_share_pq": 0.6266390010374611,
+        "predicted_pq": 0.626582753146757
+      },
+      ">100k": {
+        "n_tx": 4183,
+        "floor_share": 0.9911546736791776,
+        "floor_share_pq": 0.9937843652880708,
+        "predicted_pq": 0.9937843652880708
+      }
+    }
+  },
+  "by_tx_type": {
+    "type_0": {
+      "n_tx": 5104297,
+      "share_tx": 0.11597179768161237,
+      "sum_e": 341119371040,
+      "sum_s": 264442035960,
+      "sum_e_pq": 2074721611080,
+      "sum_s_pq": 264442035960,
+      "share_e": 0.06270545288861225,
+      "share_e_pq": 0.10553203926188404,
+      "mean_e": 66829.843764969,
+      "mean_e_pq": 406465.6917651931,
+      "ratio_e": 6.082098488733189,
+      "ratio_e_plus_s": 3.8628017241528076,
+      "floor_share": 0.022187188558972958,
+      "floor_share_pq": 0.9767682013801313,
+      "n_over_tx_cap": 18,
+      "n_intrinsic_null": 0,
+      "n_with_access_list": 0,
+      "sum_size": 1370787730,
+      "sum_size_pq": 30832197705,
+      "ratio_size": 22.492321043025385
+    },
+    "type_1": {
+      "n_tx": 46802,
+      "share_tx": 0.0010633613355756576,
+      "sum_e": 8821000425,
+      "sum_s": 4356951930,
+      "sum_e_pq": 21778155114,
+      "sum_s_pq": 4356951930,
+      "share_e": 0.0016214993153097898,
+      "share_e_pq": 0.0011077597631740425,
+      "mean_e": 188474.86058288108,
+      "mean_e_pq": 465325.30904662196,
+      "ratio_e": 2.4688985449175966,
+      "ratio_e_plus_s": 1.9832449184780803,
+      "floor_share": 0.001922994743814367,
+      "floor_share_pq": 0.83729327806504,
+      "n_over_tx_cap": 0,
+      "n_intrinsic_null": 0,
+      "n_with_access_list": 7433,
+      "sum_size": 32050506,
+      "sum_size_pq": 298796198,
+      "ratio_size": 9.32266710547409
+    },
+    "type_2": {
+      "n_tx": 38170967,
+      "share_tx": 0.8672605967551461,
+      "sum_e": 4535987695686,
+      "sum_s": 3096946225800,
+      "sum_e_pq": 16810510047192,
+      "sum_s_pq": 3096946225800,
+      "share_e": 0.8338170942564579,
+      "share_e_pq": 0.8550773254774547,
+      "mean_e": 118833.44992768981,
+      "mean_e_pq": 440400.4238926407,
+      "ratio_e": 3.7060307864546935,
+      "ratio_e_plus_s": 2.608100171934459,
+      "floor_share": 0.03816301012232674,
+      "floor_share_pq": 0.9439296625626488,
+      "n_over_tx_cap": 606,
+      "n_intrinsic_null": 0,
+      "n_with_access_list": 497398,
+      "sum_size": 20896598951,
+      "sum_size_pq": 240040215445,
+      "ratio_size": 11.487047055258385
+    },
+    "type_3": {
+      "n_tx": 212364,
+      "share_tx": 0.004825000356142663,
+      "sum_e": 25268568651,
+      "sum_s": 10941410970,
+      "sum_e_pq": 93243594509,
+      "sum_s_pq": 10941410970,
+      "share_e": 0.004644934224278185,
+      "share_e_pq": 0.004742894961951381,
+      "mean_e": 118987.06301915579,
+      "mean_e_pq": 439074.39353656926,
+      "ratio_e": 3.690101952225533,
+      "ratio_e_plus_s": 2.8772456259151786,
+      "floor_share": 0.0008099301199826713,
+      "floor_share_pq": 0.9910719330960049,
+      "n_over_tx_cap": 0,
+      "n_intrinsic_null": 0,
+      "n_with_access_list": 18758,
+      "sum_size": 228898688,
+      "sum_size_pq": 1437977923,
+      "ratio_size": 6.282158869342231
+    },
+    "type_4": {
+      "n_tx": 478831,
+      "share_tx": 0.010879243871523175,
+      "sum_e": 528830591909,
+      "sum_s": 453690991800,
+      "sum_e_pq": 659383850999,
+      "sum_s_pq": 453690991800,
+      "share_e": 0.09721101931534193,
+      "share_e_pq": 0.03353998053553584,
+      "mean_e": 1104420.1229849362,
+      "mean_e_pq": 1377070.0957101774,
+      "ratio_e": 1.246871608956513,
+      "ratio_e_plus_s": 1.132875716172223,
+      "floor_share": 0.16644076929020887,
+      "floor_share_pq": 0.7803483901418246,
+      "n_over_tx_cap": 0,
+      "n_intrinsic_null": 0,
+      "n_with_access_list": 648,
+      "sum_size": 5809129786,
+      "sum_size_pq": 8590127682,
+      "ratio_size": 1.4787288283181765
+    },
+    "creations": {
+      "n_tx": 38602,
+      "share_tx": 0.000877053849747693,
+      "sum_e": 42523975088,
+      "sum_s": 389424125160,
+      "sum_e_pq": 55342302825,
+      "sum_s_pq": 389424125160,
+      "share_e": 0.007816868061135204,
+      "share_e_pq": 0.002815021564040466,
+      "mean_e": 1101600.307963318,
+      "mean_e_pq": 1433664.1320397907,
+      "ratio_e": 1.3014376645286214,
+      "ratio_e_plus_s": 1.0296756201257522,
+      "floor_share": 0.7506864929278275,
+      "floor_share_pq": 0.9000569918657064,
+      "n_over_tx_cap": 20,
+      "n_intrinsic_null": 0,
+      "n_with_access_list": 15,
+      "sum_size": 259080145,
+      "sum_size_pq": 483606702,
+      "ratio_size": 1.8666297334363464
+    },
+    "all": {
+      "n_tx": 44013261,
+      "share_tx": 1.0,
+      "sum_e": 5440027227711,
+      "sum_s": 3830377616460,
+      "sum_e_pq": 19659637258894,
+      "sum_s_pq": 3830377616460,
+      "share_e": 1.0,
+      "share_e_pq": 1.0,
+      "mean_e": 123599.73117445217,
+      "mean_e_pq": 446675.3158529653,
+      "ratio_e": 3.613885820046931,
+      "ratio_e_plus_s": 2.5338715266705893,
+      "floor_share": 0.03748706554599533,
+      "floor_share_pq": 0.9460724348509418,
+      "n_over_tx_cap": 624,
+      "n_intrinsic_null": 0,
+      "n_with_access_list": 524237,
+      "sum_size": 28337465661,
+      "sum_size_pq": 281199314953,
+      "ratio_size": 9.923234431652304
+    }
+  },
+  "creations": {
+    "n_tx": 38602.0,
+    "share_tx": 0.000877053849747693,
+    "sum_e": 42523975088.0,
+    "sum_e_pq": 55342302825.0,
+    "mean_e": 1101600.307963318,
+    "mean_e_pq": 1433664.1320397907,
+    "ratio_e": 1.3014376645286214,
+    "n_over_tx_cap": 20.0,
+    "sum_create_extra": 584248660
+  },
+  "over_tx_cap": {
+    "count": 624,
+    "by_tx_type": {
+      "0": 18,
+      "1": 0,
+      "2": 606,
+      "3": 0,
+      "4": 0
+    }
+  },
+  "totals": {
+    "sum_e": 5440027227711,
+    "sum_s": 3830377616460,
+    "sum_e_pq": 19659637258894,
+    "sum_s_pq": 3830377616460,
+    "sum_size": 28337465661,
+    "sum_size_pq": 281199314953,
+    "per_block_mean": {
+      "E": 35992346.55501376,
+      "S": 25342571.431614883,
+      "E_pq": 130072230.84537925,
+      "S_pq": 25342571.431614883
+    }
+  },
+  "per_block": {
+    "n_tx": {
+      "mean": 291.2008481977452,
+      "p50": 245.0,
+      "p90": 492.0,
+      "p99": 1082.0,
+      "max": 2722.0
+    },
+    "E": {
+      "mean": 35992346.55501376,
+      "p50": 34257452.0,
+      "p90": 56217596.300000004,
+      "p99": 77044011.36000001,
+      "max": 331710910.0
+    },
+    "S": {
+      "mean": 25342571.431614883,
+      "p50": 18833535.0,
+      "p90": 49962150.0,
+      "p99": 124971440.40000026,
+      "max": 379095750.0
+    },
+    "E_pq": {
+      "mean": 130072230.84537925,
+      "p50": 112823747.5,
+      "p90": 211799570.10000005,
+      "p99": 438093366.3000004,
+      "max": 1049712665.0
+    },
+    "S_pq": {
+      "mean": 25342571.431614883,
+      "p50": 18833535.0,
+      "p90": 49962150.0,
+      "p99": 124971440.40000026,
+      "max": 379095750.0
+    },
+    "bytes": {
+      "mean": 187486.54039194412,
+      "p50": 177638.5,
+      "p90": 304900.10000000003,
+      "p99": 429024.28,
+      "max": 1181399.0
+    },
+    "bytes_pq": {
+      "mean": 1860472.89308871,
+      "p50": 1593099.0,
+      "p90": 3083407.400000001,
+      "p99": 6559751.560000011,
+      "max": 16013760.0
+    },
+    "max_E_S": {
+      "mean": 39966677.85982904,
+      "p50": 36006380.5,
+      "p90": 63799802.50000001,
+      "p99": 126146970.0,
+      "max": 379095750.0
+    },
+    "max_E_S_pq": {
+      "mean": 130610158.84696713,
+      "p50": 113457128.5,
+      "p90": 212385689.4000001,
+      "p99": 438093366.3000004,
+      "max": 1049712665.0
+    }
+  },
+  "per_tx": {
+    "e_p10_p50_p75": [
+      21000.0,
+      37806.0,
+      69425.0
+    ],
+    "e_pq_p10_p50_p75": [
+      385184.0,
+      389152.0,
+      391200.0
+    ],
+    "ratio_p10_p50_p75_p90": [
+      1.8913449048995972,
+      10.308013916015625,
+      18.34209442138672,
+      18.34209442138672
+    ],
+    "transfer_ratio_median": 18.34209442138672,
+    "n_transfers": 19479169
+  },
+  "sanity_section_2": {
+    "blocks": [
+      25300000,
+      25303999
+    ],
+    "n_blocks_available": 3999,
+    "tx_per_block": 320.5638909727432,
+    "E_per_block": 35346074.94073518,
+    "S_per_block": 25997491.800450113,
+    "E_pq_per_block": 139776521.6371593,
+    "E_ratio": 3.9545132485437997,
+    "E_plus_S_pq_per_block": 165774013.4376094,
+    "floor_share": 0.028430458642598883,
+    "floor_share_pq": 0.9521301782071634,
+    "e_pq_per_tx_p10_p50_p75": [
+      385184.0,
+      389152.0,
+      389344.0
+    ],
+    "ratio_p10_p50_p75": [
+      1.9922446012496948,
+      9.715683937072754,
+      18.34209442138672
+    ],
+    "transfer_ratio_median": 18.34209442138672,
+    "plan_section_2": {
+      "E_per_block": 35300000.0,
+      "E_pq_per_block": 142000000.0,
+      "S_per_block": 26000000.0,
+      "floor_share": 0.028,
+      "floor_share_pq": 0.956,
+      "transfer_ratio": 18,
+      "e_pq_per_tx_p10_p50_p75": [
+        393000.0,
+        395000.0,
+        395000.0
+      ],
+      "ratio_p10_p50_p75": [
+        2.0,
+        9.8,
+        18.8
+      ]
+    }
+  },
+  "frame_gas_runtime": {
+    "rows": 44013261,
+    "best_seconds": 3.0722921250853688,
+    "seconds_per_million_rows": 0.06980378311630599,
+    "extrapolated_seconds_44M": 3.0722921250853688,
+    "components_seconds_total": 4.019110292894766,
+    "frame_gas_seconds_in_loop": 2.176967123989016
+  },
+  "spec_vs_plan": [
+    {
+      "topic": "Creation extra gas",
+      "plan": "about 3,100 + 12w + floor(w^2/512) plus the salt's data cost, with ~100 gas of factory execution assumed",
+      "spec": "The EIP-7997 factory's success path costs exactly 81 gas of static opcodes; memory covers max(w, 1) words because MSTORE writes the returned address at offset 0. Extra = 3,081 + 12w + floor(m^2/512) + 3(m - w), m = max(w, 1), plus the salt (32 zero bytes: 128 intrinsic, 2,048 floor).",
+      "used": "spec"
+    },
+    {
+      "topic": "Value-bearing creations",
+      "plan": "PLAN.md's I' charges 6,000 when value > 0, but lists no value charge among the creation extras",
+      "spec": "A legacy creation pays no TX_VALUE_COST (Amsterdam calculate_intrinsic_cost). As a frame transaction the SENDER frame targets the factory, an explicit address other than the sender, so value > 0 costs 6,000 (EIP-8141 value_cost; the factory forwards CALLVALUE to CREATE2).",
+      "used": "spec"
+    },
+    {
+      "topic": "Self-transfers",
+      "plan": "I' charges 6,000 * [value > 0]",
+      "spec": "The SENDER frame's target is null (resolves to the sender), so no TX_VALUE_COST (value_cost requires an explicit target other than tx.sender) and a warm entry of 100 gas inside the frame. Legacy charged 0.",
+      "used": "spec"
+    },
+    {
+      "topic": "Target access",
+      "plan": "3,000 cold or 100 warm inside the frame, counted once",
+      "spec": "Same. Frame targets that are warm at frame start are tx.sender, the coinbase and the precompiles (bogota frame_interpreter.execute_frame). Legacy charged an unconditional 3,000 for any non-self recipient. Precompile targets are charged 100; coinbase targets cannot be identified from the joined columns and are charged 3,000.",
+      "used": "spec"
+    },
+    {
+      "topic": "EIP-7702 authorizations",
+      "plan": "EIP-7702 transactions keep their authorizations",
+      "spec": "EIP-8141 frame transactions carry no authorization list (Rationale: No authorization list); the only delegation path is the default code's set-delegate operation, for tx.sender alone and authorised by a secp256k1 claim. Not spec: we keep each authorization as if carried, charging the legacy EXECUTION_PER_AUTH_BASE_COST (7,816) in I', its runtime and state charges in the unchanged body and s_i, and 101 bytes per authorization in size_pq. Authorization bytes are not in F' (they are not frames).",
+      "used": "plan (counterfactual, recorded)"
+    },
+    {
+      "topic": "Access lists",
+      "plan": "dropped",
+      "spec": "EIP-8141 has no access list. Assumed consequence: every listed address and key is accessed once by the body, which now pays the cold surcharge (2,900 per address, 2,000 per key, equal to the legacy per-entry charges); the access-list data surcharge (16 * (80 per address + 128 per key)) disappears. This is an upper bound on the body increase (an entry that was never used, or was the target or the sender, adds nothing).",
+      "used": "spec"
+    },
+    {
+      "topic": "SENDER frame encoding",
+      "plan": "F' over mode, target, gas limit, value, data",
+      "spec": "A frame is [mode, flags, target, [execution, state], value, data]: the state limit is encoded too. The SENDER frame's limits are its execution (tightest, = gas used) and s_i; a zero value encodes as one byte and a nonzero one as 9 bytes (8-byte amount assumed: the data only has value > 0).",
+      "used": "spec"
+    },
+    {
+      "topic": "Claim header",
+      "plan": "c(proof header) at 4/16 pricing",
+      "spec": "key = keccak256(pk) (32 bytes, priced nonzero: 512) and msg = 32 zero bytes, which stands for the signature hash (msg cannot hold the hash itself since it is covered by it): 128. Header = 640 gas.",
+      "used": "spec"
+    },
+    {
+      "topic": "Floor rule and settlement",
+      "plan": "e' = max(I' + l_proof + v + b, F'), s' = s",
+      "spec": "Same: block_execution_gas = max(gas_used_before_refund - tx_state_gas, calldata_floor_gas); state gas is never absorbed into the floor. P2/P3 are not spec (PLAN.md Section 8).",
+      "used": "spec"
+    },
+    {
+      "topic": "Proof-frame limit",
+      "plan": "21,300 charged in full",
+      "spec": "21,300 = LEANSPHINCS verifier 21,200 + warm entry 100 (protocol verifiers are prewarmed in the proof frame's own access sets); charged in full.",
+      "used": "spec"
+    }
+  ]
+}
