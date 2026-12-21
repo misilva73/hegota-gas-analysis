@@ -36,7 +36,7 @@ The PR now uses proof frames and already provides the block filler, opcode loops
 | `FRAMEDATALOAD` | Use frame-data sizes `0`, `31`, and `32` bytes, matching the partial-word `CALLDATALOAD` benchmark. The PR already covers the complete and fully out-of-bounds runtime paths, so the meaningful addition is the 31-byte partially available, zero-padded read. |
 | `FRAMEDATACOPY` | Extend the existing copy-size matrix from `0` and `32` bytes to `0`, `32`, `256`, and `1024` bytes, matching the other copy-opcode benchmarks. |
 | `HASCLAIM` | Keep the existing miss in a 64-frame transaction. Give the contract proof frames distinct claims and add first-hit and last-hit variants on the same fixture. The existing repeated claim would make those positions indistinguishable. |
-| `APPROVE` | Cover five variants: `EXECUTION_AND_PAYMENT` with an existing and a nonexistent sender; `EXECUTION` with an existing sender; and `PAYMENT` with an existing and a nonexistent sender. The PR already contains existing-sender combined and split approval shapes, which should be adapted into comparable benchmarks. The two nonexistent-sender payment variants are missing. |
+| `APPROVE` | Measure the cost of creating the sender's account as nonexistent minus existing sender, for both a combined approval (`EXECUTION_AND_PAYMENT` by the sender) and a split approval (`EXECUTION` by the sender, `PAYMENT` by a separate payer). Run all four variants at zero fees, since a nonexistent sender can only pay a zero cost. The PR already has the existing-sender combined and split shapes. The approval itself is part of the per-transaction base in section 2, because every transaction approves each scope exactly once. |
 
 Variants that only change returned values or test specification boundaries are unlikely to affect runtime and do not need separate repricing benchmarks. This includes different `TXPARAM` values, different `FRAMEPARAM` statuses, empty versus fully out-of-bounds loads, copy lengths around every word boundary, and multiple `APPROVE` return-data sizes.
 
@@ -72,7 +72,7 @@ block runtime = intercept
 
 Transaction count, frame count, and value-bearing-frame count must vary independently. Otherwise, NNLS cannot tell which cost caused the additional runtime.
 
-All benchmarks use the same basic transaction shape. The sender is an existing contract, and the transaction begins with one minimal `VERIFY` frame that executes `APPROVE(EXECUTION_AND_PAYMENT)`. This is followed by a variable number of minimal `SENDER` frames. The transaction carries no frame data. Each `SENDER` frame performs no work beyond entering its target and optionally transferring `value = 1`.
+Except for the sponsored shapes, all benchmarks use the same basic transaction shape. The sender is an existing contract, and the transaction begins with one minimal `VERIFY` frame that executes `APPROVE(EXECUTION_AND_PAYMENT)`. This is followed by a variable number of minimal `SENDER` frames. The transaction carries no frame data. Each `SENDER` frame performs no work beyond entering its target and optionally transferring `value = 1`.
 
 Then, we vary the following parameters:
 
@@ -92,7 +92,8 @@ Running every combination of these parameters would require about 144 transactio
 | Shared anchor | `0` | `1` | Reused vs. distinct | None (no `SENDER` frames) | 2 |
 | Base and frame cost | `0` | `2`, `32`, `64` | Distinct | Each of the 10 conditions | 30 |
 | Value cost | `1` | `64` | Distinct | Each of the 10 conditions | 10 |
-| **Total** | | | | | **42** |
+| Sponsored payment | `0` | `2` | Distinct | None; payer reused vs. distinct | 2 |
+| **Total** | | | | | **44** |
 
 Recipient type and reuse give 10 conditions:
 
@@ -100,15 +101,18 @@ Recipient type and reuse give 10 conditions:
 - `diff_to_nonexistent` runs with distinct recipients only, because the first value transfer creates the account and a reused recipient would no longer be nonexistent.
 - `diff_to_self` targets the sender, so its reuse follows the sender reuse flag.
 
-With 5 block sizes per shape, this is 210 blocks per client.
+With 5 block sizes per shape, this is 220 blocks per client.
 
 A one-frame transaction contains only the `VERIFY` frame and never touches a recipient, so its runtime is the same for every recipient condition. It is measured once and included in every per-recipient fit. Each fit therefore uses five transaction shapes to estimate three per-transaction costs, which leaves two degrees of freedom to check that frame cost is linear in frame count. For a distinct existing recipient that starts cold, the two-frame shape measures its first entry. Later entries to that recipient are warm. The sender is already warm in the self-transfer case. For the account-creation condition, use a fresh address on every transfer and match that sequence in the zero-value control. The value-bearing shape uses 64 frames to match a `value = 0` shape and to maximize the signal, with 63 value-bearing frames per transaction.
+
+The sponsored shapes split the approval across two `VERIFY` frames: the sender approves `EXECUTION`, and an existing contract payer approves `PAYMENT`. The payer is either reused across the block or distinct for every transaction. Both shapes run at normal fees, so the payer's balance is debited at approval and refunded at settlement. Their control is the two-frame `diff_to_existent` shape with distinct recipients, which also enters a cold second account.
 
 The fitted results should be read as follows:
 
 - The base cost should be approximately the same across all recipient fits, because the recipient only affects `SENDER` frames. A base cost that varies by recipient indicates that recipient-dependent work is being attributed to the base cost.
 - The two anchor shapes measure the effect of sender reuse on the base cost. The per-recipient shapes use distinct senders on the assumption that this is the worse case. If the anchors show that reuse is more expensive, the per-recipient shapes should use a reused sender instead.
 - `diff_to_self` is excluded from the 6,000 value charge, so its fitted value cost should be close to zero.
+- The sponsored shapes should match their two-frame control. A higher runtime means the payer's balance updates are not covered by the base and frame costs.
 
 If the residuals suggest nonlinearity, two optional additions can be made: a `value = 1` shape with 32 frames for each recipient (10 more shapes) to test linearity of the value cost, and a reused-sender shape with 64 frames for one recipient (1 to 2 more shapes) to test whether sender reuse also affects the frame cost.
 
