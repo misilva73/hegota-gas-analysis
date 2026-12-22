@@ -1,0 +1,50 @@
+project:
+  type: website
+  output-dir: _site
+  # Only these files become pages. Add each new analysis folder here.
+  render:
+    - index.qmd
+    - "repricings/**/*.md"
+    - "repricings/**/*.qmd"
+    - "frames-state-gas/**/*.md"
+    - "frames-state-gas/**/*.qmd"
+
+website:
+  title: "Hegota gas analysis"
+  site-url: https://misilva73.github.io/hegota-gas-analysis/
+  repo-url: https://github.com/misilva73/hegota-gas-analysis
+  page-navigation: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - text: Reports
+        menu:
+          - text: "EIP-8141: pricing and benchmarks"
+            href: repricings/eip-8141/pricing-and-benchmarking.md
+          - text: "Frames and EIP-8037 state gas"
+            href: frames-state-gas/state-gas-model.md
+          - text: "EIP-8151: pricing and benchmarks"
+            href: repricings/eip-8151/pricing-and-benchmarking.md
+    right:
+      - icon: github
+        href: https://github.com/misilva73/hegota-gas-analysis
+  page-footer:
+    left: "Draft analysis of draft specifications. Not a statement about mainnet activation."
+    right:
+      - icon: github
+        href: https://github.com/misilva73/hegota-gas-analysis
+
+format:
+  html:
+    theme:
+      light: [cosmo, site/light.scss, site/theme.scss]
+      dark: [darkly, site/dark.scss, site/theme.scss]
+    respect-user-color-scheme: true
+    toc: true
+    toc-depth: 3
+    html-math-method: katex
+
+# Python cells run locally; CI reuses the committed results in _freeze/.
+execute:
+  freeze: auto

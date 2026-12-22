@@ -1,7 +1,12 @@
-# Frames: pricing changes and gas accounting overview
+---
+title: "EIP-8141: proposed gas changes and benchmarks"
+date: 2026-12-15
+description: "Pricing introduced by Frames, separated from costs inherited from other EIPs, and the benchmarks needed to validate it."
+categories: [EIP-8141, Repricing, Benchmarks]
+---
 
-**Specification:** EIP-8141 — Frame Transaction
-**Overview date:** 15 December 2026
+**Specification:** EIP-8141 — Frame Transaction \
+**Overview date:** 15 December 2026 \
 **Scope:** Pricing introduced by Frames, including the `PROOF` frame changes from PR #12714, separated from costs inherited from other EIPs. All values are draft specification values, not a statement of mainnet activation.
 
 [PR #12714](https://github.com/ethereum/EIPs/pull/12714) merged on 5 December 2026. This overview uses the [11 December EIP-8141 revision](https://github.com/ethereum/EIPs/blob/2a8d5a4662/EIPS/eip-8141.md) and compares its pricing with [execution-specs PR #4056](https://github.com/ethereum/execution-specs/pull/4056) at commit `af8f23f`.

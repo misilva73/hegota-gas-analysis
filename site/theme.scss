@@ -1,0 +1,170 @@
+/*-- scss:defaults --*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+$line-height-base: 1.7;
+$headings-font-weight: 650;
+$link-decoration: none;
+$border-radius: 0.5rem;
+
+/*-- scss:rules --*/
+
+// Base
+body {
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+main :is(p, li, td) > a {
+  text-decoration: underline;
+  text-decoration-color: rgba($primary, 0.35);
+  text-underline-offset: 0.18em;
+  &:hover { text-decoration-color: $primary; }
+}
+
+// Navbar
+.navbar {
+  border-bottom: 1px solid $border-color-soft;
+  box-shadow: none;
+  .navbar-title { font-weight: 700; letter-spacing: -0.01em; }
+  .nav-link { font-weight: 500; }
+}
+
+// Title block
+#title-block-header {
+  margin-bottom: 2rem;
+  .title {
+    font-size: 2.15rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+  .description { color: $text-muted-soft; font-size: 1.05rem; }
+  .quarto-category {
+    border: none;
+    background: rgba($primary, 0.1);
+    color: $primary;
+    font-weight: 500;
+    border-radius: 999px;
+    padding: 0.15em 0.7em;
+  }
+}
+
+// Headings
+main h2 {
+  margin-top: 3rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid $border-color-soft;
+  font-size: 1.5rem;
+  letter-spacing: -0.015em;
+}
+main h3 { margin-top: 2rem; font-size: 1.2rem; }
+
+// Inline code
+:not(pre) > code {
+  font-size: 0.86em;
+  padding: 0.12em 0.4em;
+  border-radius: 0.35rem;
+}
+
+// Tables: compact, tabular figures, scroll when too wide
+main table {
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid $border-color-soft;
+  border-radius: 0.6rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1.5rem 0;
+
+  thead th {
+    background: $surface;
+    font-weight: 600;
+    border-bottom: 1px solid $border-color-soft !important;
+    white-space: nowrap;
+  }
+  th, td { padding: 0.55rem 0.9rem !important; vertical-align: top; }
+  tbody tr:not(:last-child) td { border-bottom: 1px solid $border-color-soft; }
+  tbody tr:hover td { background: rgba($primary, 0.035); }
+}
+
+// Table of contents
+#TOC, nav#TOC {
+  font-size: 0.85rem;
+  .nav-link.active { color: $primary; font-weight: 600; }
+}
+
+// Landing page
+.home #title-block-header { display: none; }
+
+.hero {
+  margin: 1rem 0 3rem;
+  padding: 3rem 2.5rem;
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 85% 15%, rgba($primary, 0.18), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba($accent-2, 0.14), transparent 45%),
+    $surface;
+  border: 1px solid $border-color-soft;
+
+  .eyebrow {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: $primary;
+    margin-bottom: 0.75rem;
+  }
+  h1 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin: 0 0 1rem;
+    border: none;
+  }
+  .lead { display: block; color: $text-muted-soft; max-width: 40rem; font-size: 1.15rem; margin-bottom: 0; }
+}
+
+.section-label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  color: $text-muted-soft;
+  border: none !important;
+  margin: 0 0 1rem;
+}
+
+// Report cards
+.quarto-grid-item.card {
+  border: 1px solid $border-color-soft;
+  border-radius: 0.85rem;
+  background: $body-bg;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba($primary, 0.45);
+    box-shadow: 0 10px 30px -12px rgba($primary, 0.35);
+  }
+  .card-body { padding: 1.4rem 1.5rem; }
+  .card-title { font-weight: 650; font-size: 1.1rem; line-height: 1.35; letter-spacing: -0.01em; }
+  .card-text { color: $text-muted-soft; font-size: 0.95rem; }
+  .listing-categories { margin-top: 0.75rem; }
+  .listing-date { color: $text-muted-soft; font-size: 0.82rem; }
+}
+
+.listing-category, .quarto-listing-category .category {
+  border: none !important;
+  background: rgba($primary, 0.1);
+  color: $primary;
+  border-radius: 999px !important;
+  font-size: 0.75rem !important;
+  font-weight: 500;
+  padding: 0.15em 0.65em !important;
+}
+
+// Footer
+.nav-footer { border-top: 1px solid $border-color-soft; font-size: 0.85rem; color: $text-muted-soft; }

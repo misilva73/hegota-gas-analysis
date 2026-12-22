@@ -1,0 +1,34 @@
+---
+title: "Hegota gas analysis"
+pagetitle: "Hegota gas analysis"
+body-classes: home
+toc: false
+listing:
+  id: reports
+  contents:
+    - "repricings/**/*.md"
+    - "repricings/**/*.qmd"
+    - "frames-state-gas/**/*.md"
+    - "frames-state-gas/**/*.qmd"
+  type: grid
+  grid-columns: 2
+  sort: "date desc"
+  fields: [date, title, description, categories]
+  categories: false
+  date-format: "D MMM YYYY"
+---
+
+::: {.hero}
+[Ethereum · Hegota fork]{.eyebrow}
+
+```{=html}
+<h1>Hegota gas analysis</h1>
+```
+
+[Reports and dashboards on the repricings and gas changes proposed for Hegota: what each EIP charges, why, and how to benchmark it.]{.lead}
+:::
+
+[Reports]{.section-label}
+
+::: {#reports}
+:::

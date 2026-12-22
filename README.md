@@ -1,1 +1,23 @@
 # hegota-gas-analysis
+
+Reports and dashboards on repricings and gas in the Hegota fork, published at https://misilva73.github.io/hegota-gas-analysis/.
+
+## Layout
+
+- `repricings/<eip>/`: one folder per EIP, with its pricing and benchmarking reports.
+- `frames-state-gas/`: how frames should follow the EIP-8037 state gas model, now and in a later fork.
+- `block-sim/`: block simulation code, tests and results. Its data is fetched from ClickHouse and is not committed.
+- `_quarto.yml`, `index.qmd`, `site/`: the website. The config lists which files become pages and sets the navbar. The landing page lists every report, using each report's front matter.
+- `.github/workflows/pages.yml`: builds the site with Quarto and deploys it to GitHub Pages on every push to `main`.
+
+## Adding a report or dashboard
+
+1. Put it in its analysis folder as `.md` or `.qmd`, with front matter holding `title`, `date`, `description` and `categories`.
+2. If it lives in a new top-level folder, add that folder to `project.render` in `_quarto.yml` and to the `listing.contents` in `index.qmd`.
+3. Add it to the navbar in `_quarto.yml`.
+
+Pages that run Python must not depend on data that CI cannot reach. Either read small, committed summary files, or render the page locally so that its outputs are cached in `_freeze/`, then commit `_freeze/`.
+
+## Previewing locally
+
+Install [Quarto](https://quarto.org/docs/get-started/), then run `quarto preview` from the repo root.

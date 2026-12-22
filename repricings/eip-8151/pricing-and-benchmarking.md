@@ -1,6 +1,11 @@
-# EIP-8151: proposed gas changes and benchmarks
+---
+title: "EIP-8151: proposed gas changes and benchmarks"
+date: 2026-12-09
+description: "The new account-code check on successful ecRecover calls, its cost, and how to benchmark it."
+categories: [EIP-8151, Repricing, Benchmarks]
+---
 
-**Status:** Draft
+**Status:** Draft \
 **Reviewed:** 9 December 2026
 
 [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151) changes the gas cost of the `ecRecover` precompile when ECDSA recovery succeeds. The existing **3,000 gas** recovery charge remains, but a new account-code check is added.
