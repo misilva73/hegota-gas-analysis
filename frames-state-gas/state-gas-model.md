@@ -5,17 +5,6 @@ description: "What PR #12981 must change for frames to follow the EIP-8037 state
 categories: [EIP-8141, EIP-8037, State gas]
 ---
 
-**Specifications:** EIP-8141 (Frame Transaction), EIP-8037 (State Creation Gas Cost Increase) \
-**Date:** 21 December 2026 \
-**Status:** Draft for review
-
-| Document | Version |
-| --- | --- |
-| [PR #12981](https://github.com/ethereum/EIPs/pull/12981) | Head [`7600571`](https://github.com/jochem-brouwer/EIPs/blob/7600571bdcb30aa450a25e9a81a3b6c43ba68aba/EIPS/eip-8141.md), base `d2bd6d4` |
-| EIP-8141 | ethereum/EIPs master at [`9d3f950`](https://github.com/ethereum/EIPs/blob/9d3f9505124460a9c2bfe1b5e3a78b052c1b16c1/EIPS/eip-8141.md) |
-| EIP-8037 | [`9d3f950`](https://github.com/ethereum/EIPs/blob/9d3f9505124460a9c2bfe1b5e3a78b052c1b16c1/EIPS/eip-8037.md) |
-| Gist | [EIP-8141 EVM impact analysis](https://gist.github.com/jochem-brouwer/5fd49c3acc2303dd6d6fd02a10e48320) |
-
 ## The problem
 
 Frames and other transactions charge state gas differently today.
@@ -23,7 +12,7 @@ Frames and other transactions charge state gas differently today.
 - **EIP-8037 (all other transactions).** One limit, `tx.gas`. State gas comes from a reservoir first, then "spills" into regular gas (`gas_left`). Below 16.7M gas the reservoir is empty, so state gas is in practice paid from `gas_left`.
 - **EIP-8141 on master (frames).** Each frame declares `limits = [execution, state]` as two strict pools. State gas can only come from the state pool.
 
-So the same contract code behaves differently depending on the transaction type (gist finding A1).
+So the same contract code behaves differently depending on the transaction type. Jochem Brouwer first raised this as finding A1 in the gist [EIP-8141 EVM impact analysis](https://gist.github.com/jochem-brouwer/5fd49c3acc2303dd6d6fd02a10e48320).
 
 ## Goals and plan
 
@@ -82,7 +71,7 @@ From there, the frame charges, refills and rolls back gas exactly as any other t
 
 ### 2.1 Correctness
 
-The PR matches EIP-8037 on every rule we checked: the pool split, spill, child calls, reverts, `GAS`, the refund cap, the calldata floor and block accounting. Gist findings A1, A2, A3 and A6 are resolved. Two items remain.
+The PR matches EIP-8037 on every rule we checked: the pool split, spill, child calls, reverts, `GAS`, the refund cap, the calldata floor and block accounting. It therefore meets the first goal in [Goals and plan](#goals-and-plan): EVM gas accounting no longer depends on the transaction type. Two items remain.
 
 **1. Rebase on master.** The PR was written against an older version of EIP-8141. Master has changed two things the PR touches. This is rebase work, not a design change.
 
@@ -167,9 +156,3 @@ This is the main open risk, and moving users to frames does not remove it. It de
 - **Something improves.** Hard-coded `call{gas: X}` into a state-creating callee, which EIP-8037 breaks, works again.
 
 Before the later fork, we need data on which deployed contracts rely on these patterns.
-
-## Method and caveats
-
-- Sources: the gist, the PR diff, EIP-8141 at the PR base, head and master, EIP-8037, and execution-specs `forks/bogota` (`vm/gas.py`).
-- The no-spill equivalence (2.2) and the contract risks (3.3) are our inferences, not spec text. The contracts named in 3.3 come from the gist and Ethereum Magicians, and were not re-read.
-- Nothing was run against an implementation.

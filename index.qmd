@@ -8,6 +8,10 @@ listing:
   contents:
     - "repricings/**/*.md"
     - "repricings/**/*.qmd"
+    # Supporting pages are linked from their analysis's overview, not listed here.
+    - "!repricings/**/README.md"
+    - "!repricings/**/methodology.md"
+    - "!repricings/eip-8151/outputs/**"
     - "frames-state-gas/**/*.md"
     - "frames-state-gas/**/*.qmd"
   type: grid

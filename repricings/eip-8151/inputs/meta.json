@@ -1,0 +1,43 @@
+{
+  "data_window": {
+    "end": "2026-12-20T20:12:47Z",
+    "start": "2026-12-19T15:27:00Z"
+  },
+  "fetched_at": "2026-12-22T09:14:16Z",
+  "opcount_coverage": {
+    "bench_rows": 8190,
+    "with_opcount": 8190,
+    "without_opcount": 0
+  },
+  "package_version": "0.3.3",
+  "query": {
+    "end_date": null,
+    "fork": "amsterdam",
+    "metrics": [
+      "runtime"
+    ],
+    "network": null,
+    "run_id_pattern": null,
+    "start_date": null,
+    "test_type": null
+  },
+  "row_counts": {
+    "bench_data": 8190,
+    "opcounts": 130,
+    "runtimes": 8190,
+    "trace": 130
+  },
+  "suites": [
+    {
+      "indexed_at": null,
+      "name": null,
+      "suite_hash": "7856a52033720aae"
+    },
+    {
+      "indexed_at": null,
+      "name": null,
+      "suite_hash": "75bd005ed7627c43"
+    }
+  ],
+  "unparsed_fixtures": []
+}

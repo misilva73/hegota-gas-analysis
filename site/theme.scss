@@ -68,8 +68,9 @@ main h3 { margin-top: 2rem; font-size: 1.2rem; }
   border-radius: 0.35rem;
 }
 
-// Tables: compact, tabular figures, scroll when too wide
+// Tables: compact, tabular figures, exactly as wide as the text column
 main table {
+  width: 100%;
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
   border: 1px solid $border-color-soft;
@@ -82,12 +83,18 @@ main table {
     background: $surface;
     font-weight: 600;
     border-bottom: 1px solid $border-color-soft !important;
-    white-space: nowrap;
   }
+  // Long identifiers would otherwise push the table past the text column.
+  // `anywhere`, unlike `break-word`, also lowers the cell's minimum width,
+  // which is what table layout uses to size columns.
+  code { overflow-wrap: anywhere; }
   th, td { padding: 0.55rem 0.9rem !important; vertical-align: top; }
   tbody tr:not(:last-child) td { border-bottom: 1px solid $border-color-soft; }
   tbody tr:hover td { background: rgba($primary, 0.035); }
 }
+
+// Figures: as wide as the text column, scaled up or down
+main img.img-fluid, main .figure-img { width: 100%; height: auto; }
 
 // Table of contents
 #TOC, nav#TOC {

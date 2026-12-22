@@ -1,0 +1,4 @@
+gas_param,client_name,runtime_ms,conf_int_low,conf_int_high,selected_test,selected_opcode,selected_model_coef_name,glue_adjustment,param_failure,param_signer,new_gas_decimal,new_gas_rounded
+ECRECOVER_FAILED,geth,0.007500872971067229,0.007193339519056739,0.007840016564113988,test_ecrecover_out_of_gas_after_recovery,ECRECOVER,target_coef,0.0,,,562.5654728300422,563
+ECRECOVER_WARM,nethermind,0.01022578270720281,0.009723173909476171,0.0107564989636513,test_ecrecover_success_warm,ECRECOVER,target_coef,0.0,,kind_ecdsa_disabled_delegation,766.9337030402107,767
+ECRECOVER_COLD,reth,0.06315228022123483,0.05745409651598934,0.07004137281262993,test_ecrecover_success_distinct_signers,ECRECOVER,target_coef,0.0,,kind_max_size_code,4736.421016592612,4737

@@ -1,0 +1,6 @@
+query:
+  fork: amsterdam
+  metrics: [runtime]
+  suites:
+    - 7856a52033720aae
+    - 75bd005ed7627c43

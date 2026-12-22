@@ -1,0 +1,67 @@
+version: 1
+
+# EIP-8151 ecRecover benchmarks (benchmarkoor suites 7856a52033720aae + 75bd005ed7627c43).
+# Inputs: inputs/, fetched from fetch.yaml with benchmarkoor-fetch >= 0.3.3.
+# Anchored at 75 Mgas/s.
+anchor_rate: 75000000
+
+clients:
+  - besu
+  - erigon
+  - ethrex
+  - geth
+  - nethermind
+  - nimbus
+  - reth
+
+gas_costs:
+  fork: osaka
+
+# Baselines are the EIP-8151 draft prices, so the report diffs against the proposal.
+new_params:
+  ECRECOVER_FAILED: 2800
+  ECRECOVER_WARM: 3000
+  ECRECOVER_COLD: 5900
+
+output:
+  plots: true
+
+glue_adjustment:
+  enabled: false
+
+models:
+  custom:
+    # --- Failed recovery: every path charged only the base cost ---
+    # Malformed v / invalid r / invalid s: rejected before any curve work.
+    - test_name: test_ecrecover
+      target_operation: ECRECOVER
+      target_operation_count_source: STATICCALL
+      filter_by: ["-failure_"]
+      model_by: ["failure"]
+      model_params: {target_coef: ECRECOVER_FAILED}
+    # Full recovery that ends at the point at infinity: the slowest failure.
+    - test_name: test_ecrecover_failure_at_infinity
+      target_operation: ECRECOVER
+      target_operation_count_source: STATICCALL
+      model_params: {target_coef: ECRECOVER_FAILED}
+    # Recovery succeeds but only the base cost is forwarded, so the code check
+    # runs out of gas: the base cost alone must cover a full recovery.
+    - test_name: test_ecrecover_out_of_gas_after_recovery
+      target_operation: ECRECOVER
+      target_operation_count_source: STATICCALL
+      model_params: {target_coef: ECRECOVER_FAILED}
+
+    # --- Successful recovery, recovered address warm (one signer, access list) ---
+    - test_name: test_ecrecover_success_warm
+      target_operation: ECRECOVER
+      target_operation_count_source: STATICCALL
+      model_by: ["signer"]
+      model_params: {target_coef: ECRECOVER_WARM}
+
+    # --- Successful recovery, recovered address cold (distinct snapshot signers) ---
+    - test_name: test_ecrecover_success_distinct_signers
+      target_operation: ECRECOVER
+      target_operation_count_source: STATICCALL
+      filter_by: ["-cold-"]
+      model_by: ["signer"]
+      model_params: {target_coef: ECRECOVER_COLD}

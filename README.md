@@ -4,7 +4,7 @@ Reports and dashboards on repricings and gas in the Hegota fork, published at ht
 
 ## Layout
 
-- `repricings/<eip>/`: one folder per EIP, with its pricing and benchmarking reports.
+- `repricings/<eip>/`: one folder per EIP, with its pricing and benchmarking reports. A folder with a gas fit, such as `repricings/eip-8151/`, also holds its configs, inputs and `evm-gasfit` outputs, an overview page (`index.md`), a methodology page, and a README on how to reproduce it. READMEs are not rendered as pages.
 - `frames-state-gas/`: how frames should follow the EIP-8037 state gas model, now and in a later fork.
 - `block-sim/`: block simulation code, tests and results. Its data is fetched from ClickHouse and is not committed.
 - `_quarto.yml`, `index.qmd`, `site/`: the website. The config lists which files become pages and sets the navbar. The landing page lists every report, using each report's front matter.

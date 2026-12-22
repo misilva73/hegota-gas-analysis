@@ -6,6 +6,7 @@ project:
     - index.qmd
     - "repricings/**/*.md"
     - "repricings/**/*.qmd"
+    - "!repricings/**/README.md"
     - "frames-state-gas/**/*.md"
     - "frames-state-gas/**/*.qmd"
 
@@ -21,19 +22,20 @@ website:
       # One menu per analysis folder.
       - text: Repricings
         menu:
-          - text: "EIP-8141: pricing and benchmarks"
+          - text: "EIP-8141"
             href: repricings/eip-8141/pricing-and-benchmarking.md
-          - text: "EIP-8151: pricing and benchmarks"
-            href: repricings/eip-8151/pricing-and-benchmarking.md
+          - text: "EIP-8151"
+            href: repricings/eip-8151/index.md
+          - text: "EIP-8565"
+            href: repricings/eip-8565/pricing-and-benchmarking.md
       - text: Frames state gas
         menu:
-          - text: "Frames and EIP-8037 state gas"
+          - text: "Overview"
             href: frames-state-gas/state-gas-model.md
     right:
       - icon: github
         href: https://github.com/misilva73/hegota-gas-analysis
   page-footer:
-    left: "Draft analysis of draft specifications. Not a statement about mainnet activation."
     right:
       - icon: github
         href: https://github.com/misilva73/hegota-gas-analysis
@@ -44,8 +46,7 @@ format:
       light: [cosmo, site/light.scss, site/theme.scss]
       dark: [darkly, site/dark.scss, site/theme.scss]
     respect-user-color-scheme: true
-    toc: true
-    toc-depth: 3
+    toc: false
     html-math-method: katex
 
 # Python cells run locally; CI reuses the committed results in _freeze/.
