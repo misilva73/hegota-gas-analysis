@@ -18,14 +18,17 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - text: Reports
+      # One menu per analysis folder.
+      - text: Repricings
         menu:
           - text: "EIP-8141: pricing and benchmarks"
             href: repricings/eip-8141/pricing-and-benchmarking.md
-          - text: "Frames and EIP-8037 state gas"
-            href: frames-state-gas/state-gas-model.md
           - text: "EIP-8151: pricing and benchmarks"
             href: repricings/eip-8151/pricing-and-benchmarking.md
+      - text: Frames state gas
+        menu:
+          - text: "Frames and EIP-8037 state gas"
+            href: frames-state-gas/state-gas-model.md
     right:
       - icon: github
         href: https://github.com/misilva73/hegota-gas-analysis

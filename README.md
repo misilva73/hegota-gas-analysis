@@ -14,7 +14,7 @@ Reports and dashboards on repricings and gas in the Hegota fork, published at ht
 
 1. Put it in its analysis folder as `.md` or `.qmd`, with front matter holding `title`, `date`, `description` and `categories`.
 2. If it lives in a new top-level folder, add that folder to `project.render` in `_quarto.yml` and to the `listing.contents` in `index.qmd`.
-3. Add it to the navbar in `_quarto.yml`.
+3. Add it to the navbar in `_quarto.yml`, under the menu for its folder. The navbar has one menu per top-level analysis folder; a new folder gets a new menu.
 
 Pages that run Python must not depend on data that CI cannot reach. Either read small, committed summary files, or render the page locally so that its outputs are cached in `_freeze/`, then commit `_freeze/`.
 
