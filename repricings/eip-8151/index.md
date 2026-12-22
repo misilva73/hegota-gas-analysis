@@ -1,8 +1,10 @@
 ---
 title: "EIP-8151: ecRecover gas costs from client benchmarks"
 date: 2026-12-22
-description: "Worst-case ecRecover costs measured on seven clients, compared with the EIP-8151 draft prices. Glue-off run."
 categories: [EIP-8151, Repricing, Benchmarks]
+eip-name: "Account Code Restricted ecRecover"
+status: initial-results
+art: ecrecover
 ---
 
 [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151) changes the gas cost of the `ecRecover` precompile. The base recovery charge drops from 3,000 to **2,800 gas**, and a new account-code check is added when ECDSA recovery succeeds.
@@ -23,12 +25,15 @@ These access prices come from [EIP-8038](https://eips.ethereum.org/EIPS/eip-8038
 ## Summary of results
 
 | Gas parameter | EIP-8151 cost | Benchmark cost | Worst client and case |
-| --- | ---: | ---: | --- |
+| ------------ | -------: | -------: | ---------------------- |
 | `ECRECOVER_FAILED` | 2,800 | **563** | geth, out of gas after recovery |
 | `ECRECOVER_WARM` | 3,000 | **767** | nethermind, ECDSA-disabled delegation |
 | `ECRECOVER_COLD` | 5,900 | **4,737** | reth, max-size code |
 
-**Key takeaway.** The proposed EIP-8151 costs are safe at 75 Mgas/s: the worst client stays below the draft price on every path. However, a cold successful recovery cannot be priced at 3,000 gas. Its worst case is 4,737 gas (reth, max-size code), and still 3,426 gas (geth, EIP-7702 delegation) without max-size code. Keeping callers that forward a fixed 3,000 gas working is therefore not possible, and the cost of `ecRecover` has to change for the cold path.
+**Key takeaways.**
+
+- The proposed EIP-8151 costs are safe at 75 Mgas/s: the worst client stays below the draft price on every path.
+- A cold successful recovery cannot be priced at 3,000 gas. Its worst case is 4,737 gas (reth, max-size code), and still 3,426 gas (geth, EIP-7702 delegation) without max-size code. Keeping callers that forward a fixed 3,000 gas working is therefore not possible, and the cost of `ecRecover` has to change for the cold path.
 
 ::: {.callout-note title="Methodology"}
 For how the benchmarks were run and how runtimes become gas prices, see [Methodology](methodology.md).

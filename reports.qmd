@@ -1,0 +1,32 @@
+---
+title: "All reports"
+# Every report on the site. The tags on a report link here, filtered to that tag.
+listing:
+  id: all-reports
+  contents:
+    - "repricings/**/*.md"
+    - "repricings/**/*.qmd"
+    - "frames-state-gas/**/*.md"
+    - "frames-state-gas/**/*.qmd"
+    # Overview and supporting pages are not reports.
+    - "!repricings/index.qmd"
+    - "!**/README.md"
+    - "!**/methodology.md"
+    - "!repricings/eip-8151/outputs/**"
+  type: table
+  fields: [date, title, categories]
+  field-display-names:
+    date: "Updated"
+    title: "Report"
+    categories: "Tags"
+  sort: "date desc"
+  categories: true
+  filter-ui: false
+  sort-ui: false
+  date-format: "D MMM YYYY"
+---
+
+Select a tag to show only the reports that carry it.
+
+::: {#all-reports}
+:::

@@ -1,8 +1,10 @@
 ---
 title: "EIP-8565: proposed gas changes and benchmarks"
 date: 2026-12-22
-description: "The new VOUCH instruction, its price, and the benchmarks needed to validate it."
 categories: [EIP-8565, Repricing, Benchmarks]
+eip-name: "VOUCH Instruction for ecRecover"
+status: plan
+art: vouch
 ---
 
 ## 1. What EIP-8565 changes
@@ -14,7 +16,7 @@ EIP-8565 lets an account with code approve single signatures for `ecRecover`. Un
 - **Lookup in `ecRecover`.** When recovery succeeds and the EIP-8151 code check rejects the address, the precompile looks up a vouch keyed by `keccak256` of its 128-byte input. The lookup costs no extra gas.
 
 | Item | Gas | Notes |
-| --- | ---: | --- |
+| ------ | ----: | ------------------------------ |
 | `VOUCH` | **100** | Same as `TSTORE`. The EIP reuses the `TSTORE` rules for stack layout, gas, static calls and reverts. |
 
 This plan covers the `VOUCH` instruction only. The lookup is paid for by the EIP-8151 `ecRecover` prices, so its benchmarks are part of the `ecRecover` estimation. See [Improvements needed to the ecRecover benchmarks](../eip-8151/index.md#improvements-needed-to-the-ecrecover-benchmarks).

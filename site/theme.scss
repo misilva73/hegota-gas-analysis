@@ -41,7 +41,8 @@ main :is(p, li, td) > a {
     line-height: 1.2;
   }
   .description { color: $text-muted-soft; font-size: 1.05rem; }
-  .quarto-category {
+  // .report-category is a tag that links to the reports index (site/category-links.html).
+  .quarto-category, .report-category {
     border: none;
     background: rgba($primary, 0.1);
     color: $primary;
@@ -106,8 +107,8 @@ main img.img-fluid, main .figure-img { width: 100%; height: auto; }
 .home #title-block-header { display: none; }
 
 .hero {
-  margin: 1rem 0 3rem;
-  padding: 3rem 2.5rem;
+  margin: 0.5rem 0 2.25rem;
+  padding: 2rem 2rem;
   border-radius: 1rem;
   background:
     radial-gradient(circle at 85% 15%, rgba($primary, 0.18), transparent 45%),
@@ -125,13 +126,13 @@ main img.img-fluid, main .figure-img { width: 100%; height: auto; }
     margin-bottom: 0.75rem;
   }
   h1 {
-    font-size: 2.6rem;
+    font-size: 2.1rem;
     font-weight: 700;
     letter-spacing: -0.03em;
-    margin: 0 0 1rem;
+    margin: 0 0 0.75rem;
     border: none;
   }
-  .lead { display: block; color: $text-muted-soft; max-width: 40rem; font-size: 1.15rem; margin-bottom: 0; }
+  .lead { display: block; color: $text-muted-soft; max-width: 40rem; font-size: 1.02rem; margin-bottom: 0; }
 }
 
 .section-label {
@@ -175,3 +176,129 @@ main img.img-fluid, main .figure-img { width: 100%; height: auto; }
 
 // Footer
 .nav-footer { border-top: 1px solid $border-color-soft; font-size: 0.85rem; color: $text-muted-soft; }
+
+// Cards: sections on the landing page, EIPs on the repricings overview.
+// Both share a drawing band on top (see "Card art") and a text body below.
+.link-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0;
+}
+
+.link-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid $border-color-soft;
+  border-radius: 0.85rem;
+  background: $body-bg;
+  color: $body-color;
+  text-decoration: none !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  &:hover {
+    color: $body-color;
+    transform: translateY(-2px);
+    border-color: rgba($primary, 0.45);
+    box-shadow: 0 10px 30px -12px rgba($primary, 0.35);
+  }
+}
+
+.eip-card-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.eip-card-eip { font-weight: 700; font-size: 1.05rem; color: $primary; letter-spacing: -0.01em; }
+.eip-card-title { font-weight: 600; line-height: 1.35; }
+.eip-card .link-card-body { flex: 1; }
+.eip-card-date { color: $text-muted-soft; font-size: 0.8rem; margin-top: auto; }
+
+.eip-status {
+  border-radius: 999px;
+  padding: 0.15em 0.7em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid currentColor;
+}
+.eip-status-plan { color: $text-muted-soft; background: rgba($text-muted-soft, 0.1); }
+.eip-status-initial-results { color: #d97706; background: rgba(#d97706, 0.12); }
+.eip-status-final-results { color: #16a34a; background: rgba(#16a34a, 0.12); }
+
+.link-card-title { font-weight: 700; font-size: 1.08rem; letter-spacing: -0.015em; color: $primary; }
+.link-card-text { color: $text-muted-soft; font-size: 0.88rem; line-height: 1.55; }
+
+// Card art: decorative drawings from site/_section-cards.ejs and repricings/_status-cards.ejs
+.link-card-body { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.9rem 1.2rem 1.05rem; }
+
+.link-card-art {
+  padding: 0.85rem 1.2rem 0.5rem;
+  border-bottom: 1px solid $border-color-soft;
+  background:
+    radial-gradient(circle at 80% 20%, rgba($accent-2, 0.12), transparent 55%),
+    radial-gradient(circle at 15% 85%, rgba($primary, 0.12), transparent 55%),
+    $surface;
+  svg { display: block; width: 100%; height: 5.25rem; overflow: visible; }
+
+  .muted { stroke: rgba($text-muted-soft, 0.45); fill: none; }
+  .primary { stroke: $primary; fill: none; }
+  .accent { stroke: $accent-2; fill: none; }
+  .bg { fill: $body-bg; }
+  .primary-fill { fill: $primary; }
+  .primary-soft { fill: rgba($primary, 0.3); stroke: none; }
+  .accent-fill { fill: $accent-2; }
+  .on-accent { stroke: $body-bg; fill: none; }
+}
+
+// Hover motion, only for visitors who have not asked for reduced motion
+@media (prefers-reduced-motion: no-preference) {
+  .link-card-art {
+    .needle, .frame, .block, .lift, .nudge, .stamp { transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .needle { transform-box: view-box; transform-origin: 120px 100px; }
+    .block, .lift { transition-delay: var(--d, 0ms); }
+    .stamp { transform-box: view-box; transform-origin: 158px 56px; }
+  }
+  .link-card:hover {
+    .needle { transform: rotate(-14deg); }
+    .frame-back { transform: translate(8px, -5px); }
+    .frame-front { transform: translate(-8px, 5px); }
+    .block.primary-soft, .lift { transform: translateY(-4px); }
+    .nudge { transform: translateX(5px); }
+    .stamp { transform: rotate(-12deg) scale(1.05); }
+  }
+}
+
+// Hero: a faint chain of blocks on the right, fading into the gradient
+.hero {
+  position: relative;
+  overflow: hidden;
+  > * { position: relative; }
+
+  .hero-art {
+    position: absolute;
+    top: 50%;
+    right: -3.5rem;
+    width: 17rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 55%);
+    mask-image: linear-gradient(to right, transparent, #000 55%);
+
+    .hero-block rect { fill: rgba($primary, 0.06); stroke: rgba($primary, 0.45); stroke-width: 1.5; }
+    .hero-block line { stroke: rgba($primary, 0.35); stroke-width: 2.5; stroke-linecap: round; }
+    .hero-link { stroke: rgba($accent-2, 0.55); stroke-width: 1.5; stroke-dasharray: 3 4; }
+    .hero-ghost { fill: none; stroke: rgba($accent-2, 0.3); stroke-width: 1.25; }
+  }
+
+  // Leave the right side of the banner to the drawing.
+  .lead { max-width: 27rem; }
+
+  @media (max-width: 767.98px) {
+    .hero-art { opacity: 0.4; right: -8rem; }
+  }
+}
+
+// Linked report tags keep Quarto's tag shape (see site/category-links.html)
+#title-block-header .report-category {
+  font-size: 0.65em;
+  text-transform: uppercase;
+  a { color: inherit; text-decoration: none; }
+  &:hover { background: rgba($primary, 0.2); }
+}

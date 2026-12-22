@@ -1,6 +1,5 @@
 ---
 title: "EIP-8151: methodology"
-description: "How the ecRecover gas estimates are produced from client runtimes."
 ---
 
 The gas estimates on the [EIP-8151 overview](index.md) come from how long each execution client takes to run a set of `ecRecover` benchmarks. [`benchmarkoor-fetch`](https://pypi.org/project/benchmarkoor-fetch/) pulls the runtimes from the Benchmarkoor API, and [`evm-gasfit`](https://github.com/misilva73/evm-gasfit) turns them into gas.

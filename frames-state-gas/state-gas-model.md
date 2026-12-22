@@ -1,7 +1,6 @@
 ---
 title: "Frames and EIP-8037 state gas: what to ship in Hegota, and how to reach strict limits later"
 date: 2026-12-21
-description: "What PR #12981 must change for frames to follow the EIP-8037 state gas model in Hegota, and the path to strict limits in a later fork."
 categories: [EIP-8141, EIP-8037, State gas]
 ---
 

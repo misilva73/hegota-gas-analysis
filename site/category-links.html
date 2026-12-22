@@ -1,0 +1,18 @@
+<script>
+// Point the tags in a report's title block at the reports index (reports.qmd),
+// filtered to the tag. Quarto would otherwise link them to the nearest listing
+// page, which for a repricing report is the repricings overview, where tags do
+// not filter. Swapping the class stops Quarto's own linking, which runs later,
+// on DOMContentLoaded; theme.scss styles .report-category like a Quarto tag.
+(() => {
+  const offset = document.querySelector('meta[name="quarto:offset"]')?.content ?? "./";
+  for (const el of document.querySelectorAll("header.quarto-title-block .quarto-category")) {
+    const tag = el.textContent.trim();
+    const link = document.createElement("a");
+    link.href = offset + "reports.html#category=" + encodeURIComponent(tag);
+    link.append(...el.childNodes);
+    el.append(link);
+    el.classList.replace("quarto-category", "report-category");
+  }
+})();
+</script>

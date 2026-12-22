@@ -1,0 +1,24 @@
+---
+title: "Repricings"
+listing:
+  id: eip-reports
+  contents:
+    - "eip-*/*.md"
+    - "eip-*/*.qmd"
+    # Supporting pages are linked from their EIP's report, not listed here.
+    - "!**/README.md"
+    - "!**/methodology.md"
+    - "!eip-8151/outputs/**"
+  template: _status-cards.ejs
+  sort: "title asc"
+  date-format: "D MMM YYYY"
+---
+
+Each card links to the EIP's report. The label shows how far the analysis has got:
+
+- **Plan:** the proposed prices and the benchmarks needed to validate them.
+- **Initial results:** benchmarks have run on client implementations, and the prices or the benchmarks still need work.
+- **Final results:** the benchmarks are complete and the prices are settled.
+
+::: {#eip-reports}
+:::

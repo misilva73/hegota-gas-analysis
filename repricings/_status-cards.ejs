@@ -1,0 +1,68 @@
+```{=html}
+<%
+// One card per EIP report, in the style of the landing page's section cards.
+// The label comes from the report's `status` front matter: plan, initial-results
+// or final-results. The drawing comes from its `art` front matter, a key of `art`
+// below. Colours come from CSS classes (see "Section card art" in site/theme.scss).
+// The drawings are decorative and show no real data.
+const labels = { "plan": "Plan", "initial-results": "Initial results", "final-results": "Final results" };
+const art = {
+  // EIP-8141: a transaction split into a row of frames.
+  "tx-frames": `
+    <svg viewBox="0 0 240 120" aria-hidden="true">
+      <rect class="muted" x="14" y="22" width="212" height="76" rx="12" stroke-width="2" stroke-dasharray="5 5"/>
+      <rect class="lift bg primary" style="--d:0ms" x="28" y="38" width="52" height="44" rx="7" stroke-width="2.5"/>
+      <line class="lift primary" style="--d:0ms" x1="37" y1="50" x2="64" y2="50" stroke-width="3" stroke-linecap="round"/>
+      <rect class="lift accent-fill" style="--d:0ms" x="37" y="62" width="22" height="9" rx="2"/>
+      <path class="accent" d="M85,60 L99,60 M94,55 L99,60 L94,65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect class="lift primary-soft" style="--d:70ms" x="104" y="38" width="52" height="44" rx="7"/>
+      <line class="lift primary" style="--d:70ms" x1="113" y1="50" x2="140" y2="50" stroke-width="3" stroke-linecap="round"/>
+      <path class="accent" d="M161,60 L175,60 M170,55 L175,60 L170,65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect class="lift primary-soft" style="--d:140ms" x="180" y="38" width="32" height="44" rx="7"/>
+      <line class="lift primary" style="--d:140ms" x1="188" y1="50" x2="203" y2="50" stroke-width="3" stroke-linecap="round"/>
+    </svg>`,
+  // EIP-8151: a signature recovered to an account, which then gets a code check.
+  "ecrecover": `
+    <svg viewBox="0 0 240 120" aria-hidden="true">
+      <rect class="bg muted" x="20" y="30" width="78" height="60" rx="9" stroke-width="2"/>
+      <path class="primary" d="M31,68 C38,48 44,48 46,62 C48,76 54,74 58,58 C61,47 66,50 66,62 C66,70 72,70 77,58 L86,58" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <line class="muted" x1="31" y1="78" x2="86" y2="78" stroke-width="1.5" stroke-linecap="round"/>
+      <g class="nudge">
+        <path class="accent" d="M106,60 L132,60 M126,54 L132,60 L126,66" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <rect class="bg primary" x="142" y="30" width="78" height="60" rx="9" stroke-width="2.5"/>
+      <path class="primary" d="M168,52 L160,60 L168,68 M194,52 L202,60 L194,68 M185,49 L177,71" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle class="accent-fill" cx="218" cy="32" r="11"/>
+      <path class="on-accent" d="M213,32 L217,36 L223,28" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+  // EIP-8565: a stamp vouching for a signature.
+  "vouch": `
+    <svg viewBox="0 0 240 120" aria-hidden="true">
+      <rect class="bg muted" x="30" y="34" width="96" height="56" rx="9" stroke-width="2"/>
+      <path class="muted" d="M42,70 C48,54 54,54 56,66 C58,76 64,74 68,62 C71,54 76,57 76,66 L92,66" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <line class="muted" x1="42" y1="80" x2="112" y2="80" stroke-width="1.5" stroke-linecap="round"/>
+      <g class="stamp">
+        <circle class="bg primary" cx="158" cy="56" r="36" stroke-width="2.5"/>
+        <circle class="accent" cx="158" cy="56" r="28" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <path class="primary" d="M145,57 L154,66 L172,46" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>`,
+};
+%>
+<div class="link-cards">
+<% for (const item of items) { %>
+<% const status = labels[item.status] ? item.status : "plan"; %>
+<a class="link-card eip-card" href="<%- item.path %>" <%= metadataAttrs(item) %>>
+  <% if (art[item.art]) { %><div class="link-card-art"><%= art[item.art] %></div><% } %>
+  <div class="link-card-body">
+    <div class="eip-card-head">
+      <span class="eip-card-eip"><%= item.categories ? item.categories[0] : "" %></span>
+      <span class="eip-status eip-status-<%= status %>"><%= labels[status] %></span>
+    </div>
+    <div class="eip-card-title"><%= item["eip-name"] || item.title %></div>
+    <% if (item.date) { %><div class="eip-card-date">Updated <%= item.date %></div><% } %>
+  </div>
+</a>
+<% } %>
+</div>
+```

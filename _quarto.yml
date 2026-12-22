@@ -4,6 +4,7 @@ project:
   # Only these files become pages. Add each new analysis folder here.
   render:
     - index.qmd
+    - reports.qmd
     - "repricings/**/*.md"
     - "repricings/**/*.qmd"
     - "!repricings/**/README.md"
@@ -17,11 +18,12 @@ website:
   page-navigation: true
   navbar:
     left:
-      - href: index.qmd
-        text: Home
       # One menu per analysis folder.
       - text: Repricings
         menu:
+          - text: "Overview"
+            href: repricings/index.qmd
+          - text: "---"
           - text: "EIP-8141"
             href: repricings/eip-8141/pricing-and-benchmarking.md
           - text: "EIP-8151"
@@ -48,6 +50,7 @@ format:
     respect-user-color-scheme: true
     toc: false
     html-math-method: katex
+    include-after-body: site/category-links.html
 
 # Python cells run locally; CI reuses the committed results in _freeze/.
 execute:
